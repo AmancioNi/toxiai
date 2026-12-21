@@ -88,10 +88,6 @@ php -S 127.0.0.1:8080                     # abra http://127.0.0.1:8080
 bash tests/smoke.sh http://127.0.0.1:8080 # teste do fluxo completo (cerca de 50 verificações)
 ```
 
-## Publicar na HostGator
-
-Passo a passo em [docs/INSTALACAO.md](docs/INSTALACAO.md).
-
 ## Segurança
 
 Senhas com `password_hash` (bcrypt), sessão com cookie HttpOnly/SameSite e troca de ID no login, saída automática por inatividade,
@@ -122,8 +118,3 @@ Próximas etapas: modelo de visão para a foto e busca vetorial de imagens de re
 - [Hospitais de referência para atendimento (PESA)](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/hospitais-de-referencia-para-atendimento), gov.br.
 - CNES, API de dados abertos do Ministério da Saúde (`apidadosabertos.saude.gov.br`).
 - TabNet/DATASUS (SINAN) para séries históricas importadas pela vigilância.
-
-## Sobre o vídeo
-
-O pitch foi montado a partir do site no ar: a demo é uma gravação real do fluxo (relato TX-00013, fictício), os gráficos foram
-animados em HTML e a narração foi gerada com a voz clonada da autora (ElevenLabs).
