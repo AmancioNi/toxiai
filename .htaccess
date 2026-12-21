@@ -1,0 +1,35 @@
+# ToxiAi — regras para Apache/LiteSpeed (HostGator)
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Bloqueia arquivos ocultos, de configuração e de banco
+<FilesMatch "(^\.|\.(sqlite|sql|md|log|sh|json|lock)$|config\.php$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Força HTTPS (deixe comentado até o SSL do domínio estar ativo no cPanel)
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# Páginas sempre atualizadas (o navegador confere a versão nova a cada visita)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,10 @@
+app/config.php
+data/*.sqlite*
+data/.instalado
+data/tabnet.json
+data/fotos/*
+!data/fotos/.gitkeep
+!data/.htaccess
+data/.instalado*
+*.zip
+backup*/

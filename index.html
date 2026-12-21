@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ToxiAi · Picada de animal peçonhento: o que fazer</title>
+<meta name="claude:search" content="Capa clara com animação de um celular que transforma a fala em ficha enviada a uma central. Protótipo clicável de um serviço educativo que transforma um relato fictício sobre picada de animal peçonhento em uma ficha conferida pela pessoa e enviada a uma central simulada. Mostra lado a lado o site do cidadão, o painel da central e uma prévia de conversa com bot de mensagens. Inclui um guia em cards colecionáveis que viram em 3D com o nível de perigo de cada animal. Visual limpo, branco, com destaque em azul-petróleo e avisos de emergência em vermelho.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f8,#0f1214);--card:light-dark(#fff,#181c1f);--ink:light-dark(#15191c,#eef1f2);--mut:light-dark(#5f6a70,#9aa6ab);
+--line:light-dark(#e3e7e9,#2a3135);--acc:light-dark(#0b6e78,#3fb6c1);--accs:light-dark(#e3f3f4,#11343a);
+--red:light-dark(#d1001f,#ff5a6e);--reds:light-dark(#fff0f1,#3a1218);--inc:light-dark(#fff4d1,#3b3214);--inck:light-dark(#7a5a00,#f2cf63);
+--ok:light-dark(#1d7a46,#5fd08f);--tg:light-dark(#cfdde8,#0e1a22);--tgme:light-dark(#e3fbd0,#2b5278);--tgbot:light-dark(#fff,#182533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.strip{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:8px max(16px,4vw);font-size:14px;line-height:1.4}
+.strip a{color:#fff;font-weight:800}
+.tabs{display:flex;gap:6px;padding:0 max(16px,4vw) 12px;overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.stage{max-width:1500px;margin:auto;padding:0 max(16px,4vw) 32px;display:grid;gap:20px}
+.pane{display:none}.pane.on{display:block}
+.ph{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700}
+.ph small{font-weight:500;color:var(--mut)}
+.new{font-size:12px;background:var(--red);color:#fff;padding:1px 8px;border-radius:99px}
+@media(min-width:1180px){.tabs{display:none}.stage{grid-template-columns:400px minmax(0,1fr)}.pane{display:block!important}}
+.phone{border:9px solid light-dark(#1b1f22,#000);border-radius:36px;background:var(--card);height:min(760px,82vh);min-height:560px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);max-width:400px;margin-inline:auto}
+@media(max-width:480px){.phone{border-width:5px;border-radius:24px}}
+.sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:13px;font-weight:700}
+.scr{flex:1;overflow-y:auto}
+.apptop{display:flex;align-items:center;gap:8px;padding:6px 18px 12px;border-bottom:1px solid var(--line)}
+.apptop b{font-size:18px}.apptop b span{color:var(--acc)}
+.apptop em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--red);background:var(--reds);padding:2px 8px;border-radius:99px}
+.pad{padding:18px}
+h3{font-size:24px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.01em}
+h4{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px}
+.mut{color:var(--mut);font-size:14px}
+.sos{background:var(--reds);color:var(--ink);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:15px}
+.sos b{color:var(--red)}.sos a{color:var(--red);font-weight:800}
+.btn{display:block;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px;padding:10px 14px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:root:not([data-theme=light]) .btn.pri{color:light-dark(#fff,#062226)}
+.btn.sm{width:auto;min-height:44px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--acc);font-weight:700;min-height:44px;padding:0 4px;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0}
+.seg button{min-height:40px;border:0;background:none;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.samp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;background:var(--card)}
+.samp.on{border-color:var(--acc);background:var(--accs)}
+.samp .nm{font-weight:600;font-size:15px}
+.play{grid-row:span 2;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:currentColor}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.bar span{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;background:var(--card);resize:vertical}
+input[type=text]{width:100%;min-height:44px;border:1.5px solid var(--acc);border-radius:10px;padding:8px 10px;font-size:16px;background:var(--card)}
+.note{font-size:14px;background:var(--bg);border-radius:12px;padding:12px;color:var(--mut);margin:10px 0}
+.rec{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:16px}.rdot{width:12px;height:12px;border-radius:50%;background:#d11;animation:pisca 1s infinite}@keyframes pisca{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.rdot{animation:none}}
+.okbox{margin:14px 0;padding:14px;border-radius:14px;background:light-dark(#e8f6ee,#10261a);border:2px solid #1f9d55}.okbox b{display:block;color:#15803d;font-size:17px}.okbox p{margin:6px 0 10px}.okbox small{display:block;margin-top:8px;color:var(--mut)}
+.proc{list-style:none;padding:0;margin:18px 0}
+.proc li{display:flex;gap:12px;align-items:center;padding:10px 0;color:var(--mut)}
+.proc li::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.proc li.run{color:var(--ink)}.proc li.run::before{border-color:var(--acc);border-top-color:transparent;animation:sp .8s linear infinite}
+.proc li.ok{color:var(--ink)}.proc li.ok::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--acc)}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tx{background:var(--bg);border-radius:14px;padding:12px 14px;margin:10px 0 14px}
+.tx p{margin:4px 0 6px;font-size:15px}
+.tx small{font-size:13px;color:var(--mut)}
+mark{background:var(--inc);color:var(--inck);border-radius:4px;padding:0 3px}
+.lab{font-size:13px;color:var(--mut);font-weight:600}
+.fld{border-bottom:1px solid var(--line);padding:10px 0}
+.fl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fv{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.fv span{font-weight:600}
+em{color:var(--mut);font-weight:500}
+.edrow{display:flex;gap:8px;margin-top:6px}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pill.inc{background:var(--inc);color:var(--inck)}
+.pill.cor{background:var(--accs);color:var(--acc)}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 22%);padding:22px 18px 14px}
+.prot{background:var(--accs);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px}
+.prot span{font-size:13px;color:var(--mut);font-weight:600}
+.prot b{display:block;font-size:40px;line-height:1.1;color:var(--acc);letter-spacing:.02em}
+.prot small{font-size:13px}
+.tl{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tl li{font-size:12px;line-height:1.25;color:var(--mut);padding-top:10px;border-top:4px solid var(--line)}
+.tl li.ok{border-color:var(--acc);color:var(--ink);font-weight:600}
+.upd{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:0 0 14px}
+.upd p{font-size:14px;margin:0 0 8px}
+.guide{border:1px solid var(--line);border-radius:14px;padding:14px}
+.guide ul{margin:0 0 10px;padding-left:20px;font-size:15px}
+.guide li{margin-bottom:4px}
+.guide .no li::marker{color:var(--red)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:560px}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ptop b{font-size:17px}.ptop span{font-size:13px;color:var(--mut)}
+.ptop em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--red);background:var(--reds);padding:2px 8px;border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpis div{padding:12px 18px;border-right:1px solid var(--line)}.kpis div:last-child{border:0}
+.kpis b{display:block;font-size:26px;line-height:1.1}.kpis span{font-size:13px;color:var(--mut)}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pbody{grid-template-columns:230px minmax(0,1fr)}}
+@media(min-width:1180px){.pbody{grid-template-columns:minmax(0,1fr)}.pbody .plist{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.pbody .oc{flex:none;width:200px}}
+.plist{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:759px){.plist{border-right:0;border-bottom:1px solid var(--line)}}
+.oc{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px}
+.oc.on{border-color:var(--acc);background:var(--accs)}
+.oc b{font-size:15px}.oc time{justify-self:end;font-size:13px;color:var(--mut)}
+.oc .an{grid-column:1/-1;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc .row{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--bg);border:1px solid var(--line)}
+.s0{background:var(--reds);color:var(--red);border-color:transparent}
+.s1,.s2{background:var(--accs);color:var(--acc);border-color:transparent}
+.s3{background:var(--bg);color:var(--mut)}
+.empty{padding:28px 18px;color:var(--mut);font-size:15px;text-align:center}
+.det{padding:16px 18px}
+.dh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
+.dh b{font-size:28px;line-height:1}
+.dh span{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mut);font-weight:600}
+tr.ch td:last-child{background:var(--accs)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.acts .btn{flex:1 1 170px}
+.hist{list-style:none;margin:0;padding:0;font-size:14px}
+.hist li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.hist time{font-weight:700;margin-right:8px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tgtop{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tgtop b{display:block;font-size:15px}.tgtop span{font-size:13px;color:var(--mut)}
+.chat{flex:1;overflow-y:auto;background:var(--tg);padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.b{max-width:86%;padding:7px 10px 18px;border-radius:14px;font-size:14px;line-height:1.4;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.b time{position:absolute;right:9px;bottom:3px;font-size:11px;color:var(--mut)}
+.b.bot{background:var(--tgbot);align-self:flex-start;border-bottom-left-radius:4px}
+.b.me{background:var(--tgme);align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;gap:4px;max-width:86%;align-self:flex-start;width:86%}
+.kb button{min-height:40px;border:0;border-radius:10px;background:color-mix(in srgb,var(--tgbot) 70%,transparent);font-weight:600;font-size:14px;color:var(--acc)}
+.kb button:disabled{opacity:.5;cursor:default}
+.voice{display:flex;align-items:center;gap:8px}
+.voice i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
+.voice i svg{width:12px;fill:#fff}
+.wave{display:flex;gap:2px;align-items:center;height:22px}
+.wave s{display:block;width:3px;background:var(--acc);border-radius:2px;opacity:.7}
+.comp{display:flex;gap:8px;padding:8px;background:var(--card);border-top:1px solid var(--line)}
+.comp input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 14px;font-size:16px;background:var(--bg)}
+.comp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center}
+.comp button svg{width:18px;fill:currentColor}
+.startb{width:100%;min-height:52px;border:0;background:var(--card);color:var(--acc);font-weight:800;font-size:15px;border-top:1px solid var(--line)}
+.band{background:var(--card);border-top:1px solid var(--line);padding:clamp(28px,4vw,56px) max(16px,4vw)}
+.in{max-width:1500px;margin:auto}
+.band h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}
+.road{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+@media(min-width:800px){.road{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.road div{border-top:4px solid var(--acc);padding-top:10px;font-size:15px}
+.road b{display:block;font-size:22px;color:var(--acc)}
+.grid3{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid3 ul{padding-left:20px;margin:0}
+.qr{display:flex;gap:14px;align-items:center}
+.qr svg{width:110px;height:110px;flex:none;border-radius:8px;background:#fff;padding:6px}
+.zoo{background:var(--bg)}
+.zoo>.in>p{max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px;margin:18px 0 12px}
+.card{perspective:1100px;height:430px;cursor:pointer;border-radius:22px}
+.ci{position:relative;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--f,0deg)))}
+.card.flip{--f:180deg}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.fa{background:var(--card);display:flex;flex-direction:column;padding:12px}
+.fb{transform:rotateY(180deg);background:var(--card);padding:16px;overflow-y:auto;font-size:14px}
+.ctop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}
+.ctype{background:var(--accs);color:var(--acc);border-radius:99px;padding:1px 9px}
+.win{margin:8px 0 10px;border-radius:16px;background:light-dark(var(--t),color-mix(in srgb,var(--t) 16%,#181c1f));flex:1;display:grid;place-items:center;min-height:0}
+.win svg{width:100%;height:100%;max-height:190px}
+.card h3{margin:0;font-size:22px}
+.sci{font-style:italic;color:var(--mut);font-size:14px}
+.tag{font-size:14px;font-weight:600;margin:6px 0 8px}
+.lvl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.lvl s{display:flex;gap:3px}.lvl s i{width:18px;height:8px;border-radius:3px;background:var(--line)}
+.lvl s i.on{background:var(--red)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.stat{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;font-weight:600;margin-bottom:6px}
+.stat span{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.stat i{display:block;height:100%;background:var(--acc)}
+.stat.p i{background:var(--red)}
+.fb dl{margin:10px 0 0}.fb dt{font-size:13px;font-weight:700;color:var(--mut);margin-top:8px}.fb dd{margin:2px 0 0}
+.fb .soro{background:var(--accs);border-radius:10px;padding:6px 10px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ci{transition:none}}
+footer{padding:18px max(16px,4vw);font-size:14px;color:var(--mut);text-align:center}
+
+/* ---- capa ---- */
+:root{--bg:light-dark(#ffffff,#0f1214)}
+.hero{background:radial-gradient(1200px 600px at 85% 10%,light-dark(#e4f4f5,#10262a),transparent 70%),var(--bg);padding:clamp(28px,5vw,72px) max(16px,4vw) 0}
+.hin{max-width:1280px;margin:auto;display:grid;gap:40px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.hin{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--acc);background:var(--accs);padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:56ch;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.ctas .btn{width:auto;display:inline-flex;align-items:center;padding:0 24px;min-height:54px;text-decoration:none;border-radius:16px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.fato{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:20px;max-width:560px}
+.fato b{flex:none;font-size:clamp(36px,4vw,48px);line-height:1;letter-spacing:-.03em;color:var(--red);white-space:nowrap}
+.fato span{font-size:14px;color:var(--mut)}.fato a{color:var(--mut)}
+.demo{perspective:1400px;min-height:520px;display:grid;place-items:center}
+.d3{position:relative;width:min(100%,520px);height:520px;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(6deg)}
+.dphone{position:absolute;left:4%;top:0;width:262px;height:510px;border-radius:40px;background:var(--card);border:9px solid #15191c;box-shadow:0 50px 80px -30px rgba(10,40,45,.45);overflow:hidden;display:flex;flex-direction:column}
+.dsb{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.dsb b{font-size:16px}.dsb b span{color:var(--acc)}
+.dsb em{font-style:normal;font-size:11px;font-weight:800;color:var(--red);background:var(--reds);padding:2px 8px;border-radius:99px}
+.dscr{padding:14px 16px;font-size:13px;flex:1}
+.dscr h5{font-size:16px;margin:0 0 4px}
+.dwave{display:flex;gap:3px;align-items:center;height:90px;margin:16px 0}
+.dwave i{flex:1;background:var(--acc);border-radius:3px;animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{from{height:12%}to{height:95%}}
+.dq{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;line-height:1.45}
+.dfl{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:7px 0;opacity:0;transform:translateY(6px);animation:in .35s forwards}
+.dfl small{color:var(--mut);font-size:11px;display:block}.dfl b{font-size:13px}
+@keyframes in{to{opacity:1;transform:none}}
+.dbtn{margin-top:12px;background:var(--acc);color:#fff;border-radius:12px;text-align:center;font-weight:800;padding:10px;font-size:13px}
+.dok{margin-top:10px;border-left:3px solid var(--acc);padding:4px 0 4px 10px;font-size:12px;animation:in .4s forwards;opacity:0}
+.dcen{position:absolute;right:0;bottom:40px;width:250px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 40px 70px -25px rgba(10,40,45,.4);transform:translateZ(90px) translateX(30px);opacity:0;transition:opacity .5s,transform .6s}
+.dcen.on{opacity:1;transform:translateZ(90px)}
+.dct{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dct b{font-size:14px}
+.dct span{font-size:11px;font-weight:800;color:var(--ok);display:flex;align-items:center;gap:5px}.dct span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dcard{border:1px solid var(--acc);background:var(--accs);border-radius:12px;padding:10px;font-size:12px}
+.dcard b{font-size:16px;color:var(--acc)}
+.dchip{position:absolute;left:52%;top:70px;transform:translateZ(60px);background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);opacity:0;transition:opacity .4s}
+.dchip.on{opacity:1}
+@media(max-width:560px){.demo{min-height:460px}.d3{height:460px;transform:none}.dphone{left:0;width:230px;height:450px}.dcen{width:200px;bottom:10px}.dchip{left:auto;right:0;top:30px}}
+.passos{list-style:none;margin:56px auto 0;padding:26px 0 34px;max-width:1280px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--line)}
+.passos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-items:start}
+.passos svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--accs);fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.passos b{font-size:17px}.passos span{font-size:15px;color:var(--mut)}
+.secT{max-width:1500px;margin:auto;padding:clamp(40px,6vw,80px) max(16px,4vw) 18px}
+.secT h2,.zoo h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+.secT p{color:var(--mut);max-width:62ch;margin:0}
+body{background:var(--bg)}
+.stage{background:transparent}
+.zoo{background:light-dark(#f5f8f8,#12171a)}
+@media(prefers-reduced-motion:reduce){.d3{transform:none}}
+@media(max-width:700px){.strip .lg{display:none}.fato{flex-direction:column;align-items:flex-start;gap:6px}}
+
+/* ---- estrutura nova ---- */
+.fixo{position:sticky;top:0;z-index:20}
+.fixo .strip{position:static}
+html{scroll-padding-top:120px}
+.topo{display:flex;align-items:center;gap:16px;padding:10px max(16px,4vw);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}.logo span{color:var(--acc)}
+.abas{display:flex;gap:4px;margin-left:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.abas a{min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:700;font-size:15px}
+.abas a.on{background:var(--ink);color:var(--bg)}
+.navcta{width:auto;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:0 18px}
+@media(max-width:560px){.navcta{display:none}.abas{margin-left:auto}.abas a{padding:0 10px;font-size:14px}}
+.cin{max-width:1280px;margin:auto}
+.ctx,.obj,.dif,.sus,.mapa{padding:clamp(40px,6vw,88px) max(16px,4vw)}
+.ctx{background:radial-gradient(900px 500px at 90% 0%,light-dark(#fdecee,#2a1418),transparent 70%),var(--bg)}
+.ctx h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin:16px 0 16px;max-width:20ch}
+.kick.r,.ctx .kick{color:var(--red);background:var(--reds)}
+.nums{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:34px 0 14px}
+.nums div{border-top:1px solid var(--line);padding-top:16px}
+.nums b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.03em;color:var(--red)}
+.nums span{display:block;font-size:15px;color:var(--mut);margin:6px 0 12px}
+.nums i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--w),var(--line) var(--w))}
+.fonte{font-size:13px;color:var(--mut)}.fonte a{color:var(--mut)}
+.obj{background:var(--acc);color:#fff}
+.obj .kick{background:rgba(255,255,255,.16);color:#fff}
+.obj h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 14px;max-width:18ch}
+.obj p{font-size:clamp(17px,1.6vw,20px);max-width:60ch;opacity:.92;margin:0}
+:root:not([data-theme=light]) .obj{color:light-dark(#fff,#062226)}
+.hero .h1{font-size:clamp(34px,4.6vw,56px);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin:16px 0}
+.dif h2,.mapa h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 18px;max-width:28ch}
+.dif{background:light-dark(#f5f8f8,#12171a)}
+.sus h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 12px;max-width:28ch}.sus .sub{max-width:62ch;margin:0 0 22px}
+.sus .difg{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.sus .difg div{display:flex;flex-direction:column}.sus .st{display:inline-block;align-self:flex-start;margin-top:12px;font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:light-dark(#eef1f2,#1d2428);color:var(--mut)}.sus .st.ok{background:var(--accs);color:var(--acc)}
+.naosub{margin:22px 0 10px;padding:16px 18px;border-radius:16px;border:2px solid var(--red);background:var(--reds);font-size:16px;line-height:1.5}.naosub b{color:var(--red)}
+.cmp2{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:16px;overflow:hidden}
+.cmp2 th{font-size:14px;padding:14px 16px}.cmp2 td{padding:13px 16px}
+.cmp2 th:last-child,.cmp2 td:last-child{background:var(--accs)}
+.cmp2 td:first-child{color:var(--ink);font-weight:600}
+td.y{font-weight:700;color:var(--ok)}td.n{color:var(--mut)}
+.mgrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin:24px 0 20px}
+@media(min-width:900px){.mgrid{grid-template-columns:340px minmax(0,1fr)}}
+.mctl{display:flex;flex-direction:column;gap:8px}
+.mctl label{font-size:14px;font-weight:700;color:var(--mut);margin-top:6px}
+select{min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.mctl .btn{margin-top:10px}
+.mres{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);font-size:15px}
+.mres ol{margin:8px 0;padding-left:20px}.mres li{margin-bottom:6px}
+.mmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:light-dark(#eef4f6,#141b1e);align-self:start}
+.mmap{position:relative;height:clamp(400px,70vh,640px);min-height:400px}.mmap>svg{display:block;width:100%;height:100%}
+@media(min-width:900px){.mmap{position:sticky;top:110px}}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 18px;font-size:14px;color:var(--mut)}.mleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#0b6e78}
+.mres .vmapa{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--acc);text-decoration:underline;cursor:pointer}
+.lf{height:100%;min-height:inherit;width:100%;z-index:0;font:inherit}.lf .leaflet-popup-content{font-size:14px;line-height:1.45;margin:12px 14px}.lf .leaflet-popup-content a{color:#0b6e78;text-decoration:underline}.lf .leaflet-popup-content small{color:#4d5a5f}
+.lf .leaflet-popup-content-wrapper,.lf .leaflet-popup-tip{background:#fff;color:#15191b}
+.lf-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0b6e78;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);font-size:14px;font-weight:800}
+.lf-o{display:block;width:44px;height:44px;border-radius:50%;background:rgba(209,0,31,.18);border:3px solid #d1001f}
+.lf-dica{position:absolute;left:calc(50% + 24px);top:12px;transform:translateX(-50%);margin:0;background:rgba(20,28,31,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;pointer-events:none;white-space:nowrap;z-index:2}
+.lf-modo{position:absolute;right:12px;top:12px;z-index:3;display:flex;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.28);overflow:hidden}.lf-modo button{border:0;background:#fff;color:#33403f;font:inherit;font-size:14px;font-weight:700;min-width:44px;min-height:36px;cursor:pointer}.lf-modo button[aria-pressed=true]{background:#0b6e78;color:#fff}.lf-modo button:disabled{opacity:.4;cursor:not-allowed}
+.m3{background:linear-gradient(#8cc4dd,#e8f4f6)}.m3 .maplibregl-popup-content{font-size:14px;line-height:1.45;padding:12px 26px 12px 14px;border-radius:12px;background:#fff;color:#15191b;font-family:inherit}.m3 .maplibregl-popup-content a{color:#0b6e78;text-decoration:underline;font-weight:600}.m3 .maplibregl-popup-content small{color:#4d5a5f}.m3 .maplibregl-popup-close-button{font-size:20px;padding:2px 8px;color:#15191b}.m3 .m3-dica .maplibregl-popup-content{padding:6px 10px}
+.m3-pin{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}.m3-pin i{width:3px;height:20px;background:#0b6e78;box-shadow:0 0 0 1px #fff}
+.mmap.carregando::after,.mapa-cx.carregando::after{content:"Carregando o mapa…";position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(20,28,31,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;z-index:4}.mp-uf{fill:light-dark(#d9e4dd,#24312f);stroke:light-dark(#fff,#0f1517);stroke-width:1.2px;cursor:pointer}.mp-uf:hover{fill:light-dark(#c8dcd2,#2e403d)}.mp-uf.on{fill:light-dark(#bcd9d0,#2f4a48)}
+.mp-sim,.mp-nao{fill:none;stroke-linecap:round;pointer-events:none}.mp-sim{stroke:var(--acc)}.mp-nao{stroke:light-dark(#a3b0b3,#55636a)}
+.mp-li{stroke:var(--acc);stroke-width:2px;stroke-dasharray:6 5;fill:none;pointer-events:none}
+.mp-n{fill:light-dark(#0b6e78,#14808b);stroke:#fff;stroke-width:3px}.mp-nt{fill:#fff;font-size:24px;font-weight:800}.mp-o{fill:#d1001f;stroke:#fff;stroke-width:2px}
+.mres a{color:var(--acc);font-weight:600}
+.est td:last-child{font-size:14px}
+/* guia */
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px -22px rgba(0,0,0,.4)}
+.gcard:hover{transform:translateY(-4px) rotateX(3deg);box-shadow:0 30px 50px -28px rgba(0,0,0,.45)}
+.gcard .win{margin:0;border-radius:0;aspect-ratio:1/1;flex:none}
+.gcard .win img,.vimg img{width:100%;height:100%;object-fit:contain;display:block}
+.gb{padding:14px 16px 16px}
+.gb h3{margin:0;font-size:21px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px;margin:20px 0 14px;perspective:1200px}
+dialog.viewer{border:0;padding:0;border-radius:26px;width:min(1040px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
+dialog.viewer::backdrop{background:rgba(10,15,18,.55)}
+.vin{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.vin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vimg{background:radial-gradient(circle at 50% 45%,#fff,var(--t,#f3f3f3));display:grid;place-items:center;aspect-ratio:1/1;min-height:0}
+.vimg svg{width:90%;height:auto}
+.vtx{padding:22px 24px 18px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.vtx h3{font-size:clamp(28px,3vw,38px);margin:0;letter-spacing:-.02em}
+.vtx dl{margin:6px 0 0}.vtx dt{font-size:13px;font-weight:700;color:var(--mut);margin-top:10px}.vtx dd{margin:2px 0 0;font-size:16px}
+.vtx .soro{background:var(--accs);border-radius:12px;padding:10px 12px;margin-top:12px}
+.vnav{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.vnav span{flex:1;text-align:center;font-size:14px;color:var(--mut);font-weight:700}
+.arr{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.arr svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:22px;line-height:1}
+
+/* guia escuro (referência) */
+#v-guia{background:radial-gradient(900px 500px at 80% 0%,#12305a,transparent 70%),#0a1430;color:#eef2ff;min-height:80vh}
+#v-guia .zoo{background:transparent}
+#v-guia h2{color:#fff}#v-guia .zoo>.in>p,#v-guia .mut{color:#a9b4d0}
+#v-guia .rot{color:#5eead4}
+.gsearch{display:flex;align-items:center;gap:10px;max-width:520px;background:#13204a;border:1px solid #24356b;border-radius:16px;padding:0 14px;margin:18px 0 6px}
+.gsearch svg{width:20px;height:20px;fill:none;stroke:#5eead4;stroke-width:2.5;flex:none}
+.gsearch input{flex:1;min-height:50px;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;outline:none}
+.gsearch:focus-within{outline:3px solid #5eead4;outline-offset:2px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:14px;margin:20px 0 14px}
+.gcard{position:relative;aspect-ratio:4/5;border:2px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(circle at 50% 35%,var(--c1),var(--c2) 85%);box-shadow:0 24px 40px -24px rgba(0,0,0,.7);transition:transform .25s,box-shadow .25s;color:#fff}
+.gcard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 34px 50px -24px rgba(0,0,0,.8)}
+.gpic{position:absolute;inset:0;display:grid;place-items:center}
+.gpic img{width:100%;height:100%;object-fit:cover}.gpic svg{width:92%}
+.gcard::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.gnum{position:absolute;top:12px;left:14px;z-index:2;font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.gname{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;font-weight:800;font-size:19px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+dialog.viewer{background:#0f1b3d;color:#eef2ff;width:min(980px,calc(100% - 20px))}
+.vimg{position:relative;background:radial-gradient(circle at 50% 40%,var(--c1),var(--c2) 85%);aspect-ratio:auto;min-height:320px}
+.vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vimg svg{width:88%;position:relative}
+.vback{position:absolute;top:14px;left:16px;z-index:2;font-weight:800;color:#fff}.vimg .gnum{left:auto;right:16px;top:14px}
+.vtx{padding:22px 24px 16px;gap:4px}
+.vtx h3{color:#fff;font-size:clamp(28px,3vw,38px)}
+.vtx .sci{color:#a9b4d0}
+.vtx .lvl{margin:8px 0 6px;color:#fff}.vtx .lvl .ctype{margin-left:auto;background:rgba(94,234,212,.14);color:#5eead4}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #24356b}
+.row b{font-size:16px;color:#fff}.row p{margin:2px 0 0;font-size:15px;color:#c3cce3}
+.ic{width:28px;height:28px;fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vcta{display:flex;align-items:center;gap:12px;background:#5eead4;color:#0a1430;border-radius:16px;padding:14px 16px;margin-top:10px;font-weight:700;font-size:16px}
+.vcta svg{width:36px;height:36px;flex:none}
+.vdisc{font-size:13px;color:#a9b4d0;text-align:center;margin:10px 0 0}
+dialog.viewer .vnav{border-color:#24356b}.vnav span{color:#a9b4d0}
+dialog.viewer .arr{background:#13204a;border-color:#24356b}.arr svg{stroke:#fff}
+.vclose{background:rgba(0,0,0,.35);color:#fff;z-index:3}
+.difg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.difg div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.difg b{display:block;font-size:18px;margin-bottom:6px;color:var(--acc)}.difg span{color:var(--mut);font-size:15px}
+.hbtn{display:grid;gap:2px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:var(--ink);min-height:64px}
+.hbtn b{font-size:17px}.hbtn span{font-size:14px;color:var(--mut)}.hbtn:hover{border-color:var(--acc)}
+.hbtn.red{background:var(--red);border-color:var(--red)}.hbtn.red b,.hbtn.red span{color:#fff}
+.pf{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+.pf button{min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:13px;font-weight:700}
+.pf button.on{background:var(--ink);color:var(--bg)}
+.abar{padding:12px 18px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.abar div{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px}
+.abar i{display:block;height:10px;border-radius:5px;background:var(--acc)}
+.falta{list-style:none;padding:0;margin:6px 0}.falta li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--red)}
+.realc{padding:22px}.realc h3{margin:0 0 8px}.realc ul{padding-left:18px}.realc li{margin:6px 0}
+.abas a.ir-central{color:var(--acc)}
+#c-foto{width:100%;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="fixo"><div class="strip" role="note"><b>Simulação educativa.</b><span class="lg"> Casos fictícios, nenhum serviço real é acionado e nada aqui substitui um profissional de saúde.</span> Emergência real: ligue <a href="tel:192">192</a> (SAMU) ou <a href="tel:193">193</a> (Bombeiros).</div>
+<nav class="topo"><a class="logo" href="#inicio">Toxi<span>Ai</span></a><div class="abas"><a href="#inicio" data-v="inicio">Início</a><a href="#guia" data-v="guia">Guia</a><a href="#simulacao" data-v="sim">Simulação</a><a href="central/" class="ir-central">Central ↗</a></div></nav></div>
+<div id="v-inicio">
+<section class="ctx" id="inicio"><div class="cin">
+ <span class="kick">O problema</span>
+ <h1>Em 2026, o Brasil já registrou 347 mil acidentes com animais peçonhentos.</h1>
+ <p class="sub">São mais de mil por dia, e o ano ainda não fechou: em 2025 inteiro foram 401 mil. Na maioria dos casos, quem está ao lado da vítima precisa agir rápido, sem saber direito o que aconteceu nem para onde ir.</p>
+ <div class="nums">
+  <div><b>210.934</b><span>foram com escorpiões, 60,7% de todos os acidentes</span><i style="--w:60.7%"></i></div>
+  <div><b>557 mortes</b><span>215 delas por escorpião, sendo 30 de crianças de 0 a 9 anos</span><i style="--w:38.6%"></i></div>
+  <div><b>1 em cada 3</b><span>pessoas picadas por escorpião demorou mais de 1 hora para ser atendida</span><i style="--w:32.9%"></i></div>
+ </div>
+ <p class="fonte">Fonte: <a href="http://tabnet.datasus.gov.br/cgi/deftohtm.exe?sinannet/cnv/animaisbr.def" target="_blank" rel="noopener">Ministério da Saúde, Sinan/TabNet (DATASUS)</a>. Casos notificados em 2026, atualizados em 19/11/2026 e sujeitos a revisão. Tempo até o atendimento: só casos com essa informação.</p>
+</div></section>
+<section class="obj"><div class="cin">
+ <span class="kick">O objetivo</span>
+ <h2>Encurtar o caminho entre o susto e o atendimento.</h2>
+ <p>O ToxiAi deixa a pessoa contar o acidente com a própria voz, entrega à central uma ficha organizada e conferida, e mostra quais unidades têm o soro para aquele animal. Tudo isso em um protótipo educativo, com casos fictícios e a lista pública de hospitais do Ministério da Saúde.</p>
+</div></section>
+
+
+<header class="hero">
+ <div class="hin">
+  <div class="htxt">
+   <span class="kick">A solução</span>
+   <h2 class="h1">Em uma emergência, ninguém deveria precisar preencher um formulário.</h2>
+   <p class="sub">O ToxiAi transforma o relato de voz sobre uma picada de animal peçonhento em uma ficha que a pessoa confere e envia à central. A resposta da central volta para a pessoa no próprio site.</p>
+   <div class="ctas"><a class="btn pri" href="#simulacao">Testar a simulação</a><a class="btn ghost" href="#mapa">Ver o mapa de soro</a></div>
+   
+  </div>
+  <div class="demo" aria-label="Animação do fluxo: a fala vira ficha e chega à central" role="img">
+   <div class="d3">
+    <div class="dphone"><div class="dsb"><b>Toxi<span>Ai</span></b><em>Simulação</em></div><div class="dscr" id="dscr"></div></div>
+    <div class="dcen" id="dcen"><div class="dct"><b>Central</b><span>ao vivo</span></div><div id="dcb"></div></div>
+    <div class="dchip" id="dchip"></div>
+   </div>
+  </div>
+ </div>
+ <ol class="passos">
+  <li><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Contar</b><span>Um áudio ou um texto. Sem menus nem campos obrigatórios.</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h6M16 16l2 2 4-4"/></svg><b>Conferir</b><span>A IA organiza só o que foi dito e mantém o “acho que”.</span></li>
+  <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>Acompanhar</b><span>A ficha chega à central sem ninguém redigitar.</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Responder</b><span>O status volta pelo mesmo canal, sempre como simulação.</span></li>
+ </ol>
+</header>
+<section class="dif"><div class="cin">
+ <span class="kick">Diferenciais</span>
+ <h2>Do relato à resposta, tudo em um só lugar.</h2>
+ <div class="difg"><div><b>Fala em vez de formulário</b><span>A pessoa conta o acidente com a própria voz, do jeito que conseguir.</span></div><div><b>IA que respeita a dúvida</b><span>“Acho que foi um escorpião” continua sendo suspeita. Nada é inventado.</span></div><div><b>Conferência antes do envio</b><span>A pessoa vê o resumo, corrige o que precisar e só então confirma.</span></div><div><b>Ficha direto na central</b><span>O relato chega organizado, sem ninguém precisar redigitar.</span></div><div><b>Mapa de soro com hospitais reais</b><span>A partir do animal e do lugar, o site mostra os hospitais de referência mais próximos, pela lista oficial.</span></div><div><b>Resposta da central</b><span>A central atualiza o status e a pessoa acompanha pelo site.</span></div></div>
+</div></section>
+
+<section class="sus" id="sus"><div class="cin">
+ <span class="kick">Conexão com o SUS</span>
+ <h2>A ficha chega antes da vítima.</h2>
+ <p class="sub">A proposta é ligar o ToxiAi aos sistemas do SUS. Enquanto a pessoa está a caminho, quem vai atender já sabe o que aconteceu e pode se preparar.</p>
+ <div class="difg">
+  <div><b>Hospital ou UPA</b><span>Recebe o pré-aviso, confere se tem o soro em estoque e deixa a equipe pronta.</span><em class="st ok">No protótipo: funciona na central</em></div>
+  <div><b>SAMU 192</b><span>Recebe a ficha já organizada, sem precisar ditar tudo por telefone.</span><em class="st">No protótipo: simulado</em></div>
+  <div><b>CIATox</b><span>O plantão de toxicologia recebe o caso para orientar o médico que vai atender.</span><em class="st">No protótipo: simulado</em></div>
+  <div><b>SINAN e vigilância</b><span>A notificação sai quase preenchida, e dá para ver onde os casos crescem e onde o soro pode faltar.</span><em class="st">No protótipo: simulado</em></div>
+ </div>
+ <div class="naosub" role="note"><b>O ToxiAi não substitui médico nem atendimento de emergência.</b> Ele não faz diagnóstico, não indica tratamento e não decide qual soro usar. Só organiza o relato e avisa quem vai atender; quem decide é sempre a equipe de saúde. Em emergência, ligue <a href="tel:192">192</a>.</div>
+ <p class="fonte">Para funcionar de verdade, depende de parceria com a secretaria de saúde e de integração oficial pela RNDS e pelo e-SUS. A lista de hospitais já usa dados abertos do Ministério da Saúde (CNES e hospitais de referência).</p>
+</div></section>
+
+<section class="mapa" id="mapa"><div class="cin">
+ <span class="kick">Mapa de soro</span>
+ <h2>Veja os hospitais de referência mais perto de você.</h2>
+ <p class="sub">São <b id="mtot">2.271</b> hospitais e unidades reais, dos 27 estados, na lista oficial do Ministério da Saúde. Escolha o animal e a cidade para ver os mais próximos. Quem decide o atendimento é a equipe de saúde e o 192.</p>
+ <div class="mgrid">
+  <div class="mctl">
+   <label for="m-ani">Animal relatado</label><select id="m-ani"></select>
+   <label for="m-uf">Estado</label><select id="m-uf"></select>
+   <label for="m-mun">Cidade</label><select id="m-mun"></select>
+   <button class="btn pri" data-a="m-ask">Ver hospitais</button>
+   <button class="btn" id="m-gps" type="button">Usar minha localização</button>
+   <div class="mres" id="mres"><p class="mut">Os hospitais aparecem aqui.</p></div>
+  </div>
+  <div class="mmap" id="mmap"><svg id="msvg" viewBox="0 0 896 896" role="img" aria-label="Mapa do Brasil com os hospitais de referência da lista oficial"></svg></div>
+ </div>
+ <p class="mleg"><span><i></i>Atende o acidente escolhido (no mapa 3D do Brasil, colunas mais altas têm mais hospitais)</span><span><i style="background:#8d9a9e"></i>Está na lista, mas para outros acidentes</span><span><i style="background:none;border:3px solid #d1001f;width:9px;height:9px"></i>Ponto de partida</span></p><div class="scroll"><table class="cmp2 est"><thead><tr><th>Acidente com</th><th>Hospitais que informam atender</th></tr></thead><tbody id="mest"></tbody></table></div>
+ <p class="fonte">Fontes: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/hospitais-de-referencia-para-atendimento" target="_blank" rel="noopener">Ministério da Saúde, hospitais de referência (PESA)</a>, página atualizada em 24/07/2026; CNES, API de dados abertos; IBGE (municípios e contornos); ruas do OpenStreetMap, via OpenFreeMap; relevo do Terrain Tiles. A lista diz quais acidentes cada hospital atende, não quanto soro há em estoque. Em 82 registros a localização é aproximada. Nenhum hospital participa deste protótipo nem recebe dados dele. Em emergência, ligue 192.</p>
+</div></section>
+
+</div>
+<div id="v-sim" hidden>
+<section class="secT" id="prototipo"><h2>Experimente o percurso completo</h2><p>Confirme um relato no site e veja a ficha surgir na central. Depois mude o status e acompanhe a mensagem voltando. O relato vai de verdade para a central de demonstração: abra a <a href="central/" target="_blank" rel="noopener">central</a> em outra aba, entre com o login de demonstração da operadora e mude o status para ver a resposta voltar aqui. Use só casos fictícios.</p></section>
+
+<nav class="tabs" id="tabs" aria-label="Telas"></nav>
+
+<main class="stage">
+  <section class="pane" id="pc" data-p="c">
+    <div class="ph">Site do cidadão <small>celular</small><span id="nc"></span></div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>toxiai.app</span></div>
+      <div class="apptop"><b>Toxi<span>Ai</span></b><em>Simulação</em></div>
+      <div class="scr" id="cs"></div>
+    </div>
+  </section>
+  <section class="pane" id="pp" data-p="p">
+    <div class="ph">Central de demonstração <small>com login</small><span id="np"></span></div>
+    <div class="panel" id="ps"><div class="realc">
+      <h3>O relato chega numa central de verdade</h3>
+      <p>Quando você confirma o resumo no celular ao lado, a ficha é gravada na central do ToxiAi. Lá, cada perfil tem o seu login:</p>
+      <ul><li><b>Central de regulação</b> recebe a ficha, define a prioridade, indica hospitais de referência e responde para a pessoa.</li>
+      <li><b>Unidade de saúde</b> recebe o pré-aviso, confirma se pode atender e atualiza o estoque de soro.</li>
+      <li><b>Vigilância</b> acompanha os indicadores e prepara a notificação SINAN.</li></ul>
+      <p>As pontes com SINAN, CIATox e SAMU funcionam em modo simulado; a consulta ao CNES pode usar os dados abertos do Ministério da Saúde.</p>
+      <a class="btn pri" href="central/" target="_blank" rel="noopener">Abrir a central</a>
+      <p class="mut" style="margin-top:12px">Os logins de demonstração aparecem na tela de entrada. Casos, pessoas e estoques são fictícios. Os hospitais vêm da lista pública do Ministério da Saúde e não recebem nada.</p>
+    </div></div>
+  </section>
+  <section class="pane" id="pt" data-p="t" hidden style="display:none!important">
+    <div class="ph">Telegram <small>prévia do bot</small><span id="nt"></span></div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>Telegram</span></div>
+      <div class="tgtop"><div class="av">TX</div><div><b>ToxiAi · simulação</b><span>bot</span></div></div>
+      <div class="chat" id="tc"></div>
+      <div id="tb"></div>
+    </div>
+  </section>
+</main>
+
+<section class="band">
+  <div class="in grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div><h4>Para quem vai avaliar</h4><p class="mut">Todo o fluxo funciona só pelo site, sem cadastro. Com a chave da Groq ligada, a voz é transcrita pelo Whisper e o relato é organizado pelo GPT-OSS, de verdade. Sem chave ou se a IA falhar, o sistema organiza por regras e nada trava. Os áudios de exemplo já vêm transcritos.</p></div>
+    
+    <div><h4>Reiniciar</h4><p class="mut">Apaga as ocorrências e volta todas as telas ao início.</p><button class="btn sm" data-a="reset">Reiniciar demonstração</button></div>
+  </div>
+</section>
+</div>
+<div id="v-guia" hidden>
+<section class="band zoo" id="animais">
+  <div class="in">
+    <h2>Guia de animais peçonhentos</h2>
+    <p>Uma coleção de cards para entender o perigo de cada animal. Toque em um animal para abrir a ficha completa: onde vive, sinais da picada, soro usado no hospital e o que exige atenção. Use as setas para passar para o próximo.</p>
+    <div class="gsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="g-q" placeholder="Buscar animal" aria-label="Buscar animal"></div>
+    <div class="cards" id="cards"></div>
+    <p class="mut">Níveis de perigo e frequência são ilustrativos: a gravidade depende de cada caso. Não tente capturar nem matar o animal. Informações gerais com base no Ministério da Saúde; o soro só é indicado e aplicado por profissionais de saúde.</p>
+  </div>
+</section>
+</div>
+
+
+
+<dialog class="viewer" id="viewer" aria-labelledby="vt"><button class="vclose" data-a="g-close" aria-label="Fechar">×</button><div class="vin" id="vbody"></div>
+<div class="vnav"><button class="arr" data-a="g-prev" aria-label="Animal anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vpos"></span><button class="arr" data-a="g-next" aria-label="Próximo animal"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></dialog>
+<script src="assets/brasil.js?v=1"></script>
+<script src="assets/mapa-soro.js?v=6"></script>
+<script src="assets/mapa-3d.js?v=3"></script>
+<script>
+{
+const F=[['idade','Idade relatada'],['animal','Animal mencionado'],['local','Local da picada'],['tempo','Tempo desde o acidente'],['ref','Referência de localização'],['mun','Município']];
+const ST=['Aguardando central','Recebida','Em acompanhamento','Encerrada'];
+const ACT=['','Marcar como recebida','Iniciar acompanhamento','Encerrar simulação'];
+const MSG=[ '',
+ id=>`Simulação · A central de demonstração recebeu o relato ${id}. Nenhum serviço real foi acionado.`,
+ id=>`Simulação · Uma pessoa da central de demonstração está acompanhando o relato ${id}. Nenhum serviço real foi acionado.`,
+ id=>`Simulação · O relato ${id} foi encerrado na demonstração. Em uma emergência real, ligue 192.`];
+const SAMPLES={
+ A:{nome:'Escorpião · criança de 5 anos',btn:'Escorpião · criança',dur:'0:07',
+  tx:'Meu filho tem cinco anos, [[acho que foi um escorpião]] que picou ele no pé faz [[uns quinze minutos]]. A gente está em Montes Claros, Minas Gerais.',
+  f:{idade:['5 anos','dito'],animal:['Possivelmente um escorpião, sem confirmação','incerto'],local:['Pé','dito'],tempo:['Aproximadamente 15 minutos','incerto'],ref:['','ausente'],mun:['Montes Claros/MG','dito']}},
+ B:{nome:'Cobra · adulto de 62 anos',btn:'Cobra · adulto',dur:'0:09',
+  tx:'Meu pai tem sessenta e dois anos e foi mordido por uma cobra na mão quando mexia na lenha. Foi [[agora há pouco, uns dez minutos]]. [[Não deu pra ver direito]] a cobra. Estamos no Sítio Boa Vista, em Feira de Santana, Bahia.',
+  f:{idade:['62 anos','dito'],animal:['Cobra, espécie não identificada','incerto'],local:['Mão','dito'],tempo:['Aproximadamente 10 minutos','incerto'],ref:['Sítio Boa Vista (local fictício)','dito'],mun:['Feira de Santana/BA','dito']}},
+ C:{nome:'Aranha · adulta, notou ao acordar',btn:'Aranha · adulta',dur:'0:08',
+  tx:'Minha vizinha [[tem uns trinta anos]]. Ela [[acha que foi uma aranha]] que picou o braço dela durante a noite. Só percebeu quando acordou, [[faz umas duas horas]].',
+  f:{idade:['Aproximadamente 30 anos','incerto'],animal:['Possivelmente uma aranha, sem confirmação','incerto'],local:['Braço','dito'],tempo:['Aproximadamente 2 horas desde que percebeu','incerto'],ref:['','ausente'],mun:['','ausente']}}
+};
+const TXT='Minha filha de oito anos foi picada por uma abelha, talvez mais de uma, no braço faz uns vinte minutos. Estamos na Escola Girassol, em Ribeirão Preto, SP.';
+const PLAY='<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+const SEND='<svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>';
+const SOS='<div class="sos"><b>Emergência real?</b> Ligue agora <a href="tel:192">192</a> (SAMU) ou <a href="tel:193">193</a> (Bombeiros). Não espere este sistema.</div>';
+const GUIDE=`<div class="guide"><h4>O que fazer agora</h4>
+<ul><li>Lave o local com água e sabão.</li><li>Mantenha a pessoa calma, deitada e em repouso.</li><li>Ofereça água se ela estiver consciente.</li><li>Tire anéis, pulseiras e calçados apertados.</li><li>Leve-a ao serviço de saúde mais próximo o quanto antes.</li></ul>
+<ul class="no"><li>Não amarre o local, nem faça torniquete ou garrote.</li><li>Não corte, fure, queime, esprema nem chupe a picada.</li><li>Não coloque folhas, pó de café, terra ou outras substâncias.</li></ul>
+<p class="mut" style="margin:0">Orientações gerais de primeiros socorros do Ministério da Saúde. Não substituem um profissional de saúde.</p></div>`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txH=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const fx=o=>Object.fromEntries(Object.entries(o).map(([k,[v,f]])=>[k,{v,f}]));
+const cl=o=>JSON.parse(JSON.stringify(o));
+const $=id=>document.getElementById(id);
+
+const NUM={um:1,uma:1,dois:2,duas:2,'três':3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,quinze:15,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,meia:.5};
+const num=w=>/^\d+$/.test(w)?+w:NUM[w];
+function ext(t){
+  const low=t.toLowerCase(),f={},A=/(uns|umas|mais ou menos|cerca de|quase)\s+\S+\s+/;
+  let m=low.match(/(\d{1,3}|[a-zçãéêõ]+)\s+anos/),n=m&&num(m[1]);
+  f.idade=n?{v:n+' anos',f:new RegExp(A.source+'anos').test(low)?'incerto':'dito'}:{v:'',f:'ausente'};
+  const AN=[['escorpi','escorpião'],['jararaca','jararaca'],['cascavel','cascavel'],['coral','cobra-coral'],['cobra','cobra'],['serpente','serpente'],['aranha','aranha'],['abelha','abelha'],['vespa','vespa'],['marimbondo','marimbondo'],['taturana','taturana (lagarta)'],['lagarta','lagarta']];
+  const an=AN.find(([k])=>low.includes(k)),un=/(acho|acha|parece|talvez|não sei|nao sei|pode ser|acredito)/.test(low);
+  f.animal=an?(un?{v:'Possivelmente '+an[1]+', sem confirmação',f:'incerto'}:{v:cap(an[1]),f:'dito'}):{v:'',f:'ausente'};
+  const PT=['pé','mão','braço','perna','dedo','tornozelo','rosto','pescoço','costas','barriga','joelho','ombro','cabeça','canela'];
+  const pt=PT.find(p=>new RegExp('(^|[^a-zà-ú])'+p+'($|[^a-zà-ú])').test(low));
+  f.local=pt?{v:cap(pt),f:'dito'}:{v:'',f:'ausente'};
+  m=low.match(/(\d{1,3}|[a-zçãéêõ]+)\s+(minutos?|horas?)/);n=m&&num(m[1]);
+  if(n){const ap=new RegExp(A.source+'(minutos?|horas?)').test(low);f.tempo={v:(ap?'Aproximadamente ':'')+(n===.5?'30 minutos':n+' '+m[2]),f:ap?'incerto':'dito'}}else f.tempo={v:'',f:'ausente'};
+  const P="[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\\wÀ-ú]*(?:['’-][\\wÀ-ú]+)*",N='('+P+"(?:\\s+(?:d[aoe]s?\\s+|d['’])?"+P+')*)';
+  m=t.match(new RegExp('(Fazenda|Sítio|Sitio|Chácara|Rua|Escola|Bairro|Comunidade|Aldeia|Assentamento|fazenda|sítio|sitio|chácara|rua|escola|bairro|comunidade|aldeia)\\s+'+N));
+  f.ref=m?{v:cap(m[1])+' '+m[2],f:'dito'}:{v:'',f:'ausente'};
+  m=t.match(new RegExp('(?:cidade de|município de|moro em|mora em|estamos em|estou em|\\bem)\\s+'+N+'(?:(?:\\s*[,/]\\s*|\\s+[-–]\\s+)(?:no |na |em )?('+TXMapa.ufs.flatMap(u=>[u[1],u[0]]).sort((a,b)=>b.length-a.length).join('|')+')(?![\\wÀ-ú]))?'));
+  f.mun=m&&!/^(Fazenda|Sítio|Sitio|Chácara|Rua|Escola|Bairro)/.test(m[1])?{v:m[1]+(m[2]?'/'+(TXMapa.ufs.find(u=>u[1]===m[2])||[m[2]])[0]:''),f:'dito'}:{v:'',f:'ausente'};
+  return f;
+}
+const markTxt=t=>t.replace(/\b(acho que|acha que|talvez|parece|não sei|pode ser|uns|umas|mais ou menos|cerca de)\b/gi,'[[$1]]');
+
+const init=()=>({v:3,c:{step:'aviso',mode:'audio',sample:'A',text:TXT,p:0,tx:'',ia:null,fields:null,edit:null,prot:null},
+  t:{stage:'start',msgs:[],kbAt:-1,sample:null,ia:null,fields:null},occ:[],sel:null,n:0,un:{c:0,p:0,t:0},tab:'c'});
+let S=init();
+
+/* ---------- IA de verdade (Groq), com as regras como reserva ---------- */
+const IAON={ok:false,ia:false,voz:false};
+fetch('api/transcrever.php').then(r=>r.ok?r.json():null).then(d=>{IAON.ok=true;if(d){IAON.ia=!!d.ia;IAON.voz=!!d.voz}if(IAON.voz&&S.c.mode==='audio'&&!S.c.tx)S.c.mode='voz';R('c')}).catch(()=>{IAON.ok=true});
+const fmtSeg=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* Marca no texto os trechos exatos de dúvida que a IA apontou. */
+function markDuv(t,lista){
+  const low=t.toLowerCase(),rs=[];
+  for(const d of lista){const i=low.indexOf(String(d).toLowerCase());if(d&&i>=0)rs.push([i,i+d.length])}
+  if(!rs.length)return markTxt(t);
+  rs.sort((a,b)=>a[0]-b[0]);const m=[];for(const x of rs){const u=m[m.length-1];if(u&&x[0]<=u[1])u[1]=Math.max(u[1],x[1]);else m.push(x)}
+  let s='',p=0;for(const [a,b] of m){s+=t.slice(p,a)+'[['+t.slice(a,b)+']]';p=b}return s+t.slice(p);
+}
+async function organizar(texto,op={}){
+  const c=S.c;c.step='proc';c.p=c.mode==='voz'?1:0;c.metodo=null;R('c');
+  if(c.p<1)setTimeout(()=>{if(c.step==='proc'&&c.p<1){c.p=1;R('c')}},500);
+  let d=null;
+  try{const r=await fetch('api/extrair.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto})});if(r.ok)d=await r.json()}catch(e){}
+  if(c.step!=='proc')return;
+  if(c.mode==='voz'&&d&&d.campos&&F.every(([k])=>!d.campos[k]?.v)){c.step='contar';c.recErr='Não entendi nada sobre o acidente no áudio (ouvi: "'+texto.slice(0,80)+'"). Grave de novo contando o que aconteceu, ou digite.';R('c');return}
+  if(d&&d.campos&&F.every(([k])=>d.campos[k])){c.ia=d.campos;c.metodo=d.metodo;c.tx=op.tx||(d.metodo==='ia'?markDuv(texto,d.duvidas||[]):markTxt(texto))}
+  else{c.ia=op.reserva||ext(texto);c.metodo='regras';c.tx=op.tx||markTxt(texto)}
+  c.fields=cl(c.ia);c.edit=null;c.p=2;c.step='conferir';R('c');
+}
+let REC=null;
+async function gravar(){
+  const c=S.c;
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mt=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(x=>MediaRecorder.isTypeSupported?.(x))||'';
+    const mr=new MediaRecorder(st,mt?{mimeType:mt}:undefined),partes=[];
+    REC={mr,st,t0:Date.now(),tick:null,cancel:false};
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());const rc=REC;clearInterval(rc?.tick);REC=null;
+      if(!rc||rc.cancel){R('c');return}
+      if(Date.now()-rc.t0<1200){c.recErr='A gravação ficou curta demais. Toque em Gravar e fale o que aconteceu.';R('c');return}
+      enviarAudio(new Blob(partes,{type:mr.mimeType||mt||'audio/webm'}))};
+    mr.start(1000);
+    REC.tick=setInterval(()=>{if(!REC)return;const s=Math.floor((Date.now()-REC.t0)/1000),el=$('rec-t');if(el)el.textContent=fmtSeg(s);if(s>=60)pararGravacao(false)},250);
+    c.recErr='';R('c');
+  }catch(e){REC=null;c.recErr='Não consegui usar o microfone. Libere o acesso no navegador ou digite o relato.';R('c')}
+}
+function pararGravacao(cancelar){if(REC){REC.cancel=!!cancelar;try{REC.mr.state!=='inactive'?REC.mr.stop():REC.mr.onstop()}catch(e){}}}
+async function enviarAudio(b){
+  const c=S.c;c.step='proc';c.p=0;c.metodo=null;R('c');
+  const fd=new FormData();fd.append('audio',b,'relato.'+(b.type.includes('mp4')?'m4a':b.type.includes('ogg')?'ogg':'webm'));
+  let r,d={};
+  try{r=await fetch('api/transcrever.php',{method:'POST',body:fd});d=await r.json()}catch(e){r={ok:false}}
+  if(!r.ok||!d.texto){c.step='contar';c.recErr=d.mensagem||'Não consegui transformar o áudio em texto. Tente de novo ou digite o relato.';R('c');return}
+  c.text=d.texto;organizar(d.texto);
+}
+
+/* ---------- ligação com a central real (API) ---------- */
+const MAP_ST={aguardando:0,recebida:1,acompanhamento:2,encerrada:3};
+document.addEventListener('change',ev=>{const id=ev.target.id;if(id==='c-uf'){S.c.uf=ev.target.value;S.c.mu='';S.c.sres='';S.c.sa=$('c-sa').value;R('c')}else if(id==='c-mu')S.c.mu=ev.target.value;else if(id==='c-sa')S.c.sa=ev.target.value});
+document.addEventListener('change',ev=>{if(ev.target.id==='c-foto'){const f=ev.target.files[0];if(f&&f.size>4*1024*1024){alert('A foto precisa ter até 4 MB.');ev.target.value='';return}S.c.foto=f||null;R('c')}});
+async function enviarReal(c){
+  const dados={relato:plain(c.tx),campos:c.fields,canal:'site',metodo:c.metodo||'regras',modo:c.mode};
+  let r,d;
+  try{
+    if(c.foto){const fd=new FormData();fd.append('dados',JSON.stringify(dados));fd.append('foto',c.foto);r=await fetch('api/relatos.php',{method:'POST',body:fd})}
+    else r=await fetch('api/relatos.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+    d=await r.json();
+  }catch(e){d={mensagem:'Sem conexão com a central.'};r={ok:false}}
+  if(!r.ok){c.step='conferir';R('c');alert((d&&d.mensagem?d.mensagem:'Não foi possível enviar agora.')+' O seu resumo continua aqui para tentar de novo. Em emergência real, ligue 192.');return}
+  const o=newOcc('Site',c.tx,c.ia,c.fields,c.mode);
+  o.id=d.protocolo;o.real={protocolo:d.protocolo,token:d.token};S.sel=o.id;c.prot=o.id;c.step='enviado';c.foto=null;
+  try{sessionStorage.setItem('toxiai-ultimo',JSON.stringify(o.real))}catch(e){}
+  R('c');acompanhar(o);
+}
+function acompanhar(o){
+  const tick=async()=>{
+    try{
+      const r=await fetch('api/relatos.php?protocolo='+encodeURIComponent(o.real.protocolo)+'&token='+encodeURIComponent(o.real.token));
+      if(!r.ok)return;const d=await r.json();
+      const antes=o.status+'|'+o.msgs.length;
+      o.status=ST[MAP_ST[d.status]??0];
+      o.msgs=d.mensagens.map(m=>({h:m.hora,t:m.texto}));
+      const tinha=!!o.destino;o.destino=d.destino||null;
+      if((antes!==o.status+'|'+o.msgs.length||tinha!==!!o.destino)&&S.c.prot===o.id){bump('c');R('c')}
+      if(d.status==='encerrada')clearInterval(o.rt);
+    }catch(e){}
+  };
+  clearInterval(o.rt);o.rt=setInterval(tick,5000);tick();
+}
+
+
+/* ---------- cidadão ---------- */
+function rc(){
+  const c=S.c;let h='';
+  if(c.step==='aviso')h=`<div class="pad"><h3>Antes de começar</h3>
+   <p>O ToxiAi é uma simulação educativa com casos fictícios. Ele não chama o SAMU de verdade, a confirmação de soro vem de hospitais fictícios de demonstração e ele não substitui um profissional de saúde.</p>${SOS}
+   <p class="mut">Não use nomes, endereços ou casos reais. Os relatos de teste ficam gravados na central de demonstração.</p>
+   <button class="btn pri" data-a="c-ok">Entendi, é uma simulação</button></div>`;
+  else if(c.step==='home')h=`<div class="pad"><h3>Como podemos ajudar?</h3><p class="mut">Escolha o que você precisa agora.</p>
+   <a class="hbtn red" href="tel:192"><b>Ligar 192 (SAMU)</b><span>Emergência real? Ligue primeiro. Número: 192</span></a>
+   <button class="hbtn" data-a="c-go2" data-k="ps"><b>O que fazer agora</b><span>Primeiros socorros para cada animal</span></button>
+   <button class="hbtn" data-a="c-go2" data-k="soro"><b>Onde tem soro</b><span>Hospitais de referência perto de você</span></button>
+   <button class="hbtn" data-a="c-go2" data-k="contar"><b>Contar o que aconteceu</b><span>Grave sua voz ou escreva. A central recebe a ficha pronta</span></button>
+   <a class="hbtn" href="#guia"><b>Conhecer os animais</b><span>Guia com fotos, perigos e prevenção</span></a></div>`;
+  else if(c.step==='ps'){const PS={esc:['Escorpião','Lave com água e sabão e aplique compressa morna para aliviar a dor.','Em crianças, vômitos, suor ou agitação são sinais de alerta. Vá ao hospital já.'],cob:['Serpente','Deixe a pessoa deitada, calma e com o membro picado parado.','Não amarre, não corte e não chupe o local. Leve ao hospital o quanto antes.'],ara:['Aranha','Lave o local e aplique compressa morna.','A aranha-marrom quase não dói no início: procure atendimento mesmo assim.'],abe:['Abelha ou vespa','Tire o ferrão raspando com a unha ou um cartão, sem apertar.','Muitas picadas, inchaço no rosto ou falta de ar: ligue 192 agora.'],tat:['Taturana','Lave com água fria e não esprema o local.','Manchas roxas ou sangramento na gengiva exigem hospital imediato.']};const x=PS[c.psa];
+   h=`<div class="pad"><button class="lnk" data-a="c-go2" data-k="home">← Voltar</button><h3>O que fazer agora</h3>
+   <div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${Object.entries(PS).map(([k,v])=>`<button data-a="c-psa" data-k="${k}" class="${c.psa===k?'on':''}" style="font-size:12px">${v[0].split(' ')[0]}</button>`).join('')}</div>
+   <div class="guide" style="margin-bottom:12px"><h4>${x[0]}</h4><ul><li>${x[1]}</li><li>${x[2]}</li></ul></div>${GUIDE}${SOS}
+   <button class="btn pri" data-a="c-go2" data-k="soro">Ver onde tem soro</button></div>`}
+  else if(c.step==='soro')h=`<div class="pad"><button class="lnk" data-a="c-go2" data-k="home">← Voltar</button><h3>Onde tem soro</h3>
+   <label class="lab" for="c-sa">Animal</label><select id="c-sa" style="width:100%;margin:4px 0 10px">${ANI.map(a=>`<option value="${a[0]}" ${c.sa===a[0]?'selected':''}>${a[1]}</option>`).join('')}</select>
+    <label class="lab" for="c-uf">Estado</label><select id="c-uf" style="width:100%;margin:4px 0 10px">${TXMapa.opcoesUF(c.uf)}</select>
+    <label class="lab" for="c-mu">Cidade</label><select id="c-mu" style="width:100%;margin:4px 0 12px"></select>
+   <button class="btn pri" data-a="c-soro">Ver hospitais</button><div class="mres" style="margin-top:12px">${c.sres||'<p class="mut" style="margin:0">Hospitais da lista oficial do Ministério da Saúde, do mais perto para o mais longe.</p>'}</div>${SOS}</div>`;
+  else if(c.step==='contar'){
+    h=`<div class="pad"><button class="lnk" data-a="c-go2" data-k="home">← Voltar</button><h3>Conte o que aconteceu</h3><p class="mut" style="margin:0">Fale uma vez. Depois você confere o resumo antes de enviar.</p>
+    <div class="seg">${(IAON.voz?[['voz','Gravar voz'],['texto','Digitar'],['audio','Áudio exemplo']]:[['audio','Áudio exemplo'],['texto','Digitar'],['voz','Gravar voz']]).map(([k,l])=>`<button data-a="c-mode" data-k="${k}" class="${c.mode===k?'on':''}">${l}</button>`).join('')}</div>`;
+    if(c.mode==='audio')h+=Object.entries(SAMPLES).map(([k,s])=>`<div class="samp ${c.sample===k?'on':''}" data-a="c-samp" data-k="${k}" role="radio" aria-checked="${c.sample===k}" tabindex="0">
+      <button class="play" data-a="c-play" data-k="${k}" aria-label="Ouvir exemplo">${PLAY}</button><span class="nm">${s.nome}</span>
+      <span class="bar"><span><i id="bar-${k}"></i></span>${s.dur}</span></div>`).join('')+'<p class="mut">Áudios sintéticos de casos inventados.</p>';
+    else if(c.mode==='texto')h+=`<label class="lab" for="c-texto">Escreva uma história inventada</label><textarea id="c-texto">${esc(c.text)}</textarea>`;
+    else if(!IAON.voz)h+=`<div class="note">${IAON.ok?'A gravação de voz precisa da IA ligada (chave da Groq no servidor).':'Verificando se a gravação de voz está disponível…'} Enquanto isso, use um áudio de exemplo ou digite um caso inventado.</div>`;
+    else if(!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder))h+=`<div class="note">Este navegador não grava áudio. Digite o relato ou use um áudio de exemplo.</div>`;
+    else h+=REC?`<div class="rec on"><span class="rdot"></span><b>Gravando</b> <span id="rec-t">${fmtSeg(Math.floor((Date.now()-REC.t0)/1000))}</span><span class="mut"> · até 1 minuto</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" data-a="c-stop">Parar e organizar</button><button class="btn" data-a="c-cancel">Cancelar</button></div>`
+      :`<div class="note">Use uma história inventada e não diga nomes de pessoas. O áudio vai para a IA da Groq só para virar texto e não fica guardado.</div>
+      ${c.recErr?`<p style="margin:10px 0 0;color:var(--red,#c00)"><b>${esc(c.recErr)}</b></p>`:''}
+      <div style="margin-top:14px"><button class="btn pri" data-a="c-rec">● Gravar minha voz</button></div>`;
+    if(c.mode!=='voz')h+=`<div style="margin-top:14px"><button class="btn pri" data-a="c-go">Organizar meu relato</button></div>`;
+    h+=`
+    <p class="mut" style="margin-top:12px">Quer entender o perigo de cada animal? <a href="#guia" style="color:var(--acc);font-weight:700">Veja o guia dos bichos peçonhentos</a>.</p></div>`;
+  }
+  else if(c.step==='proc')h=`<div class="pad"><h3>Organizando seu relato</h3><ol class="proc">
+   <li class="${c.p>=1?'ok':'run'}">${c.mode==='texto'?'Lendo o texto':c.mode==='voz'?'Transcrevendo a sua voz':'Lendo o áudio de exemplo (já transcrito)'}</li>
+   <li class="${c.p>=2?'ok':c.p>=1?'run':''}">Separando só o que foi dito</li></ol>
+   <p class="mut">${IAON.ia?'IA da Groq: '+(c.mode==='voz'?'o Whisper transcreve a voz e ':'')+'o GPT-OSS organiza o relato. Se ela falhar, o sistema usa regras.':'IA desligada: o relato é organizado por regras do sistema.'}</p></div>`;
+  else if(c.step==='conferir'){
+    h=`<div class="pad"><h3>Confira o resumo</h3><p class="mut" style="margin:0">${c.metodo==='ia'?'A IA organizou só o que foi dito.':'O sistema organizou só o que foi dito, por regras (a IA não respondeu agora).'} Corrija o que precisar. Campos vazios não impedem o envio.</p>
+    <div class="tx"><span class="lab">O que você disse</span><p>${txH(c.tx)}</p><small>Trechos marcados mostram dúvida de quem relatou e continuam como dúvida no resumo.</small></div>
+    ${F.map(([k,l])=>{const x=c.fields[k],ch=c.ia[k].v!==x.v;
+      return `<div class="fld"><div class="fl"><span class="lab">${l}</span>${x.f==='incerto'?'<span class="pill inc">incerto</span>':''}${ch?'<span class="pill cor">corrigido por você</span>':''}</div>
+      ${c.edit===k?`<div class="edrow"><input type="text" id="ed-${k}" value="${esc(x.v)}" aria-label="${l}" placeholder="Deixe vazio se não souber"><button class="btn sm pri" data-a="c-save" data-k="${k}">Salvar</button></div>`
+      :`<div class="fv"><span>${x.v?esc(x.v):'<em>Não informado</em>'}</span><button class="lnk" data-a="c-edit" data-k="${k}">${x.v?'Corrigir':'Preencher'}</button></div>`}</div>`}).join('')}
+    <div class="fld"><div class="fl"><span class="lab">Foto do animal (opcional)</span></div>
+      <input type="file" id="c-foto" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Foto do animal">
+      ${c.foto?`<p class="mut" style="margin:6px 0 0">Foto anexada: ${esc(c.foto.name)} <button class="lnk" data-a="c-nofoto">remover</button></p>`:'<p class="mut" style="margin:6px 0 0">Ajuda a central a identificar o animal. Não chegue perto do bicho para fotografar.</p>'}</div>
+    </div><div class="sticky"><button class="btn pri" data-a="c-send">Confirmar e enviar à central</button><button class="lnk" data-a="c-back">Voltar e trocar o relato</button></div>`;
+  }
+  else if(c.step==='gravando')h=`<div class="pad"><h3>Enviando…</h3><ol class="proc"><li class="run">Registrando na central de demonstração</li></ol>
+   <p class="mut">O protocolo só aparece depois que a ficha estiver gravada. Se falhar, o rascunho fica guardado para tentar de novo.</p></div>`;
+  else if(c.step==='enviado'){
+    const o=S.occ.find(o=>o.id===c.prot);
+    if(!o){c.step='contar';return rc()}
+    const si=ST.indexOf(o.status);
+    h=`<div class="pad"><div class="prot"><span>Protocolo</span><b>${o.id}</b><small>Registrado às ${o.hora} na central de demonstração. Nenhum serviço real foi acionado. Guarde este número.</small></div>
+    ${o.destino?`<div class="okbox" role="status"><b>✔ Hospital confirmou o soro</b><p><strong>${esc(o.destino.nome)}</strong> confirmou${o.destino.confirmado_em?' às '+esc(o.destino.confirmado_em):''} que tem ${o.destino.soro&&o.destino.soro.length?'o soro <strong>'+esc(o.destino.soro.join(' ou '))+'</strong>':'o soro para este caso'} e está esperando por você.</p>${o.destino.telefone?`<a class="btn pri" href="tel:${esc(o.destino.telefone.replace(/[^\d+]/g,''))}">Ligar para o hospital</a>`:''}<small>Quem decide o tratamento é a equipe do hospital. Na simulação, a unidade é fictícia.</small></div>`:''}
+    <ol class="tl">${ST.map((s,i)=>`<li class="${i<=si?'ok':''}">${i===0?'Enviado':s}</li>`).join('')}</ol>
+    ${o.msgs.length?`<div class="upd">${o.msgs.map(m=>`<p><b>${m.h}</b> · ${esc(m.t)}</p>`).join('')}</div>`:'<p class="mut">Aguardando a central. Esta tela atualiza sozinha. Enquanto isso, siga as orientações abaixo.</p>'}
+    ${SOS}<div class="guide" style="margin-bottom:14px"><h4>Hospitais de referência mais próximos</h4>${consultaDoRelato(o.fields.animal.v,o.fields.mun.v)}</div>${GUIDE}<button class="lnk" data-a="c-reset" style="margin-top:8px">Voltar ao início</button></div>`;
+  }
+  $('cs').innerHTML=h;
+  if(c.step==='soro')TXMapa.encherMun($('c-mu'),c.uf||'',c.mu);
+}
+
+/* ---------- painel ---------- */
+const ago=ts=>{const s=Math.floor((Date.now()-ts)/1000);return s<60?s+' s':Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'};
+setInterval(()=>document.querySelectorAll('.timer[data-ts]').forEach(e=>e.textContent=ago(+e.dataset.ts)),1000);
+function val(x){return x.v?esc(x.v)+(x.f==='incerto'?' <span class="pill inc">incerto</span>':''):'<em>Não informado</em>'}
+function rp(){return;
+  const site=S.occ.filter(o=>o.canal==='Site').length,tg=S.occ.length-site,r=S.occ.filter(o=>o.rt!=null);
+  let avg='—';if(r.length){const s=Math.round(r.reduce((a,o)=>a+o.rt,0)/r.length/1000);avg=s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s'}
+  const ab=S.occ.filter(o=>o.status!==ST[3]).length,ag=S.occ.filter(o=>o.status===ST[0]).length,inc=S.occ.filter(o=>F.some(([k])=>!o.fields[k].v)).length;
+  const cnt={};S.occ.forEach(o=>{const k=aniKey(o.fields.animal.v),n=k?ANI.find(a=>a[0]===k)[1].split(',')[0]:'Não informado';cnt[n]=(cnt[n]||0)+1});const mx=Math.max(1,...Object.values(cnt));
+  const fl=S.pf||'all',lst=S.occ.filter(o=>fl==='all'||(fl==='open'?o.status!==ST[3]:o.status===ST[+fl]));
+  let h=`<div class="ptop"><b>Central de demonstração</b><span>Operadora fictícia: Ana · atualiza a cada 5 s</span><em>Simulação</em></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>${ab}</b><span>em aberto</span></div><div><b style="color:var(--red)">${ag}</b><span>aguardando a central</span></div><div><b>${inc}</b><span>com dados faltando</span></div><div><b>${avg}</b><span>até o recebimento</span></div></div>
+  ${S.occ.length?`<div class="abar"><span class="lab">Relatos por animal</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div><span>${esc(n)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')}</div>`:''}
+  <div class="pf">${[['all','Todas'],['open','Em aberto'],['0','Aguardando'],['1','Recebidas'],['3','Encerradas']].map(([k,l])=>`<button data-a="p-f" data-k="${k}" class="${fl===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="pbody"><div class="plist">${lst.length?lst.map(o=>`<button class="oc ${S.sel===o.id?'on':''}" data-a="p-sel" data-k="${o.id}"><b>${o.id}</b><time>${o.hora}</time>
+    <span class="an">${esc(o.fields.animal.v||'Animal não informado')}</span><span class="row"><span class="chip">${o.canal}</span><span class="chip s${ST.indexOf(o.status)}">${o.status}</span></span></button>`).join(''):`<div class="empty">Nenhuma ocorrência${fl==='all'?' ainda':' neste filtro'}.<br>Envie um relato pelo site.${S.occ.length?'':'<br><button class="btn sm" data-a="p-seed" style="margin-top:10px">Carregar 3 casos de exemplo</button>'}</div>`}</div>`;
+  const o=S.occ.find(o=>o.id===S.sel);
+  if(!o)h+=`<div class="det"><div class="empty">Quando um relato for confirmado, a ficha aparece aqui com o texto original, os campos e o que a pessoa corrigiu.</div></div>`;
+  else{
+    const si=ST.indexOf(o.status),nc=F.filter(([k])=>o.ia[k].v!==o.fields[k].v).length;
+    h+=`<div class="det"><div class="dh"><b>${o.id}</b><span class="chip s${si}">${o.status}</span><span>Origem: ${o.canal} · recebido às ${o.hora} · há <span class="timer" data-ts="${o.ts}">${ago(o.ts)}</span></span></div>
+    ${F.some(([k])=>!o.fields[k].v)?`<div class="guide" style="margin-bottom:12px"><h4>Dados que faltam</h4><ul class="falta">${F.filter(([k])=>!o.fields[k].v).map(([k,l])=>`<li>${l}<button class="btn sm" data-a="p-ask" data-k="${k}" style="min-height:36px">Pedir à pessoa</button></li>`).join('')}</ul></div>`:''}
+    <div class="tx" style="margin-top:0"><span class="lab">Relato original (${o.canal==='Site'&&o.modo==='texto'?'texto digitado':'transcrição do áudio sintético'})</span><p>${txH(o.tx)}</p></div>
+    <h4>Sugerido pela IA × confirmado pela pessoa <span class="mut" style="font-weight:500">· ${nc} de 6 campos corrigidos</span></h4>
+    <div class="scroll"><table><thead><tr><th>Campo</th><th>Sugerido pela IA</th><th>Confirmado pela pessoa</th></tr></thead><tbody>
+    ${F.map(([k,l])=>{const a=o.ia[k],b=o.fields[k],ch=a.v!==b.v;return `<tr class="${ch?'ch':''}"><td>${l}</td><td>${val(a)}</td><td>${val(b)}${ch?' <span class="pill cor">corrigido</span>':''}</td></tr>`}).join('')}
+    </tbody></table></div>
+    <h4 style="margin-top:14px">Consulta ao mapa de soro</h4><div class="mres" style="margin:0">${consultaDoRelato(o.fields.animal.v,o.fields.mun.v)}</div>
+    <div class="acts">${[1,2,3].map(i=>`<button class="btn ${i===si+1?'pri':''}" data-a="p-st" data-k="${i}" ${i===si+1?'':'disabled'}>${ACT[i]}</button>`).join('')}</div>
+    <p class="mut">Cada mudança devolve uma mensagem ao canal de origem (${o.canal}), sempre marcada como simulação. A IA não faz triagem nem diagnóstico; a lista de unidades é só referência para a operadora.</p>
+    <label class="lab" for="p-note">Anotações da operadora</label><textarea id="p-note" style="min-height:80px;margin:4px 0 6px" placeholder="Ex.: pessoa já está a caminho da UPA">${esc(o.note||'')}</textarea><button class="btn sm" data-a="p-note" style="margin-bottom:14px">Salvar anotação</button>
+    <div class="two"><div><h4>Histórico</h4><ul class="hist">${o.hist.map(e=>`<li><time>${e.h}</time>${esc(e.t)}</li>`).join('')}</ul></div>
+    <div><h4>Mensagens enviadas à pessoa</h4>${o.msgs.length?`<ul class="hist">${o.msgs.map(m=>`<li><time>${m.h}</time>${esc(m.t)}</li>`).join('')}</ul>`:'<p class="mut">Nenhuma ainda.</p>'}</div></div></div>`;
+  }
+  $('ps').innerHTML=h+'</div>';
+}
+
+/* ---------- telegram ---------- */
+function rt(){
+  const t=S.t;
+  $('tc').innerHTML=t.msgs.length?t.msgs.map((m,i)=>`<div class="b ${m.me?'me':'bot'}">${m.h}<time>${m.at}</time></div>${m.kb?`<div class="kb">${m.kb.map(([l,a,k])=>`<button data-a="${a}" data-k="${k||''}" ${t.kbAt===i?'':'disabled'}>${l}</button>`).join('')}</div>`:''}`).join('')
+    :'<div class="b bot" style="align-self:center;text-align:center;padding-bottom:7px">Bot de demonstração do ToxiAi.<br>Toque em Iniciar para começar.</div>';
+  $('tb').innerHTML=t.stage==='start'?'<button class="startb" data-a="t-start">INICIAR</button>'
+    :`<div class="comp"><input id="t-in" type="text" placeholder="${t.stage==='fix'?'Digite o município fictício':'Mensagem'}" aria-label="Mensagem"><button data-a="t-send" aria-label="Enviar">${SEND}</button></div>`;
+  const ch=$('tc');ch.scrollTop=ch.scrollHeight;
+}
+const bot=(h,kb)=>{S.t.msgs.push({h,at:now(),kb});if(kb)S.t.kbAt=S.t.msgs.length-1};
+const me=h=>S.t.msgs.push({h,at:now(),me:1});
+const wave=()=>{let w='';for(let i=0;i<22;i++)w+=`<s style="height:${4+Math.round(16*Math.abs(Math.sin(i*1.7)))}px"></s>`;return w};
+function tChoose(){bot('Escolha um áudio de exemplo para relatar um caso fictício:',Object.entries(SAMPLES).map(([k,s])=>[s.btn,'t-pick',k]))}
+function tSummary(){
+  const f=S.t.fields;
+  bot('<b>Confira o resumo</b><br>'+F.map(([k,l])=>`${l}: <b>${f[k].v?esc(f[k].v):'não informado'}</b>${f[k].f==='incerto'?' <i>(incerto)</i>':''}`).join('<br>')+'<br><br>Campos vazios não impedem o envio.',
+    [['Confirmar e enviar','t-conf'],['Corrigir município','t-fix']]);
+  S.t.stage='conferir';
+}
+function tDoSum(){
+  const t=S.t,s=SAMPLES[t.sample];
+  t.msgs=t.msgs.filter(m=>!m.typing);
+  t.ia=fx(s.f);t.fields=cl(t.ia);
+  bot('<b>Transcrição</b><br>«'+txH(s.tx)+'»');tSummary();R('t');
+}
+function tDoConf(){
+  const t=S.t;t.msgs=t.msgs.filter(m=>!m.typing);
+  const o=newOcc('Telegram',SAMPLES[t.sample].tx,t.ia,t.fields,'audio');
+  bot(`<b>Simulação</b> · Relato registrado com o protocolo <b>${o.id}</b>. Nenhum serviço real foi acionado.`);
+  bot('<b>O que fazer agora</b><br>Lave o local com água e sabão, mantenha a pessoa calma e em repouso e procure o serviço de saúde mais próximo. Não faça garrote, não corte nem chupe a picada.<br><br><b>Emergência real: ligue 192 (SAMU) ou 193 (Bombeiros) agora.</b>',[['Relatar outro caso de exemplo','t-new']]);
+  t.stage='enviado';R('tp');
+}
+
+/* ---------- compartilhado ---------- */
+function newOcc(canal,tx,ia,fields,modo){
+  S.n++;const id='TX-'+String(S.n).padStart(3,'0');
+  const o={id,canal,modo,hora:now(),ts:Date.now(),tx,ia:cl(ia),fields:cl(fields),status:ST[0],hist:[{h:now(),t:'Relato confirmado pela pessoa ('+canal+')'}],msgs:[],rt:null};
+  S.occ.unshift(o);if(!S.sel||S.tab!=='p')S.sel=id;bump('p');return o;
+}
+function bump(p){if(!(wide()||S.tab===p)||(!wide()&&S.tab!==p))S.un[p]++;if(wide())S.un[p]=Math.max(S.un[p],1)}
+const wide=()=>matchMedia('(min-width:1180px)').matches;
+function tabs(){
+  $('tabs').innerHTML=[['c','Site do cidadão'],['p','Acompanhar na central']].map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${S.tab===k?'on':''}">${l}${S.un[k]&&S.tab!==k?`<span class="dot">${S.un[k]}</span>`:''}</button>`).join('');
+  for(const k of 'cp'){$('p'+k).classList.toggle('on',S.tab===k);$('n'+k).innerHTML=wide()&&S.un[k]?'<span class="new">novo</span>':''}
+}
+function R(w){if(w.includes('c'))rc();if(w.includes('p'))rp();if(w.includes('t'))rt();tabs()}
+
+let timer=null;
+function stopAudio(){try{speechSynthesis.cancel()}catch(e){}clearInterval(timer);document.querySelectorAll('.bar i').forEach(i=>i.style.width='0')}
+function play(k){
+  stopAudio();const bar=$('bar-'+k),dur=7000;let t0=Date.now();
+  timer=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/dur);if(bar)bar.style.width=p*100+'%';if(p>=1)clearInterval(timer)},100);
+  try{const u=new SpeechSynthesisUtterance(plain(SAMPLES[k].tx));u.lang='pt-BR';u.rate=1.05;u.onend=()=>{clearInterval(timer);if(bar)bar.style.width='100%'};speechSynthesis.speak(u)}catch(e){}
+}
+
+function act(a,k,el){
+  const c=S.c,t=S.t;
+  switch(a){
+  case 'tab':S.tab=k;S.un[k]=0;tabs();break;
+  case 'c-ok':c.step='home';R('c');break;
+  case 'c-go2':c.step=k;if(k==='ps')c.psa=c.psa||'esc';R('c');break;
+  case 'c-psa':c.psa=k;R('c');break;
+  case 'c-soro':{c.sa=$('c-sa').value;c.mu=$('c-mu').value;if(!c.mu){c.sres='<p style="margin:0"><b>Falta o lugar.</b> Escolha o estado e a cidade.</p>';R('c');break}
+    c.sres='<p class="mut" style="margin:0">Consultando a lista oficial…</p>';R('c');const sa=c.sa,mu=c.mu;TXMapa.consultar(grupoDe(sa),{ibge:mu}).then(d=>consultHTML(d,sa)).catch(()=>FALHOU).then(h=>{if(c.sa===sa&&c.mu===mu){c.sres=h;if(c.step==='soro')R('c')}});break}
+  case 'c-mode':if(REC)pararGravacao(true);c.mode=k;c.recErr='';R('c');break;
+  case 'c-samp':c.sample=k;stopAudio();R('c');break;
+  case 'c-play':c.sample=k;R('c');play(k);break;
+  case 'c-go':{
+    stopAudio();
+    if(c.mode==='texto'){const v=($('c-texto')?.value||'').trim();if(!v)return;c.text=v;organizar(v)}
+    else if(c.mode==='audio'){const s=SAMPLES[c.sample];organizar(plain(s.tx),{tx:s.tx,reserva:fx(s.f)})}
+    break}
+  case 'c-rec':gravar();break;
+  case 'c-stop':pararGravacao(false);break;
+  case 'c-cancel':pararGravacao(true);break;
+  case 'c-edit':c.edit=k;R('c');$('ed-'+k)?.focus();break;
+  case 'c-save':{const v=$('ed-'+k).value.trim();c.fields[k]=v===c.ia[k].v?cl(c.ia[k]):{v,f:v?'pessoa':'ausente'};c.edit=null;R('c');break}
+  case 'c-back':c.step='contar';c.recErr='';R('c');break;
+  case 'c-send':{
+    if(c.edit){const v=$('ed-'+c.edit)?.value.trim();if(v!=null)c.fields[c.edit]=v===c.ia[c.edit].v?cl(c.ia[c.edit]):{v,f:v?'pessoa':'ausente'};c.edit=null}
+    c.step='gravando';R('c');enviarReal(c);break}
+  case 'c-reset':c.step='home';c.prot=null;c.foto=null;R('c');break;
+  case 'c-nofoto':c.foto=null;R('c');break;
+  case 'p-f':S.pf=k;R('p');break;
+  case 'p-note':{const o=S.occ.find(o=>o.id===S.sel);if(!o)return;o.note=$('p-note').value;o.hist.push({h:now(),t:'Anotação salva pela operadora'});R('p');break}
+  case 'p-ask':{const o=S.occ.find(o=>o.id===S.sel);if(!o)return;const l=F.find(f=>f[0]===k)[1];const m={h:now(),t:`Simulação · A central pede: se souber, informe ${l.toLowerCase()} do relato ${o.id}.`};o.msgs.push(m);o.hist.push({h:now(),t:'Pedido de informação: '+l});if(c.prot===o.id)bump('c');R('cp');break}
+  case 'p-seed':{for(const k of ['B','C']){const x=SAMPLES[k];newOcc('Site',x.tx,fx(x.f),fx(x.f),'audio')}const t=ext(TXT);newOcc('Site',markTxt(TXT),t,t,'texto');S.occ[2].status=ST[1];S.occ[2].rt=95000;S.occ[2].hist.push({h:now(),t:'Recebida · operadora fictícia Ana'});R('p');break}
+  case 'p-sel':S.sel=k;S.un.p=0;R('p');break;
+  case 'p-st':{
+    const o=S.occ.find(o=>o.id===S.sel),i=+k;if(!o)return;
+    o.status=ST[i];o.hist.push({h:now(),t:ST[i]+' · operadora fictícia Ana'});
+    if(i===1)o.rt=Date.now()-o.ts;
+    const m={h:now(),t:MSG[i](o.id)};o.msgs.push(m);
+    if(o.canal==='Site'){if(c.prot===o.id)bump('c');R('cp')}
+    else{bot(esc(m.t));bump('t');R('tp')}
+    break}
+  case 't-start':me('/start');bot('Olá! Este é o <b>ToxiAi</b>, uma <b>simulação educativa</b> com casos fictícios. Ele não aciona o SAMU e não substitui um profissional de saúde.<br><br><b>Emergência real: ligue 192 (SAMU) ou 193 (Bombeiros).</b>');tChoose();t.stage='escolher';R('t');break;
+  case 't-pick':t.kbAt=-1;t.sample=k;me(`<div class="voice"><i>${PLAY}</i><span class="wave">${wave()}</span>${SAMPLES[k].dur}</div>`);
+    S.t.msgs.push({h:'<i>transcrevendo o áudio…</i>',at:now(),typing:1});t.stage='proc';R('t');setTimeout(tDoSum,1400);break;
+  case 't-fix':t.kbAt=-1;bot('Digite o município. Use um nome fictício.');t.stage='fix';R('t');$('t-in')?.focus();break;
+  case 't-conf':t.kbAt=-1;S.t.msgs.push({h:'<i>registrando na central de demonstração…</i>',at:now(),typing:1});t.stage='proc2';R('t');setTimeout(tDoConf,1000);break;
+  case 't-new':t.kbAt=-1;tChoose();t.stage='escolher';R('t');break;
+  case 't-send':{
+    const inp=$('t-in'),v=(inp?.value||'').trim();if(!v)return;me(esc(v));
+    if(t.stage==='fix'){t.fields.mun={v,f:'pessoa'};bot('Anotado.');tSummary()}
+    else bot('Neste protótipo, use os botões de exemplo. Em emergência real, ligue 192.');
+    R('t');$('t-in')?.focus();break}
+  case 'g-open':gshow(+k);try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}break;
+  case 'g-prev':gshow(gi-1);break;
+  case 'g-next':gshow(gi+1);break;
+  case 'g-close':dlg.close?dlg.close():dlg.removeAttribute('open');break;
+  case 'm-ask':mAsk();break;
+  case 'reset':stopAudio();S=init();R('cpt');break;
+  }
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');
+  const pane=e.target.closest('.pane');if(pane&&wide()&&S.un[pane.dataset.p]){S.un[pane.dataset.p]=0;tabs()}
+  if(el&&!el.disabled)act(el.dataset.a,el.dataset.k,el);
+});
+document.addEventListener('keydown',e=>{
+  if(dlg.open&&e.key==='ArrowRight'){gshow(gi+1);return}if(dlg.open&&e.key==='ArrowLeft'){gshow(gi-1);return}
+  if(e.key==='Enter'&&e.target.id==='t-in'){e.preventDefault();act('t-send')}
+  else if(e.key==='Enter'&&e.target.id?.startsWith('ed-')){e.preventDefault();act('c-save',e.target.id.slice(3))}
+  else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('samp')){e.preventDefault();act('c-samp',e.target.dataset.k)}
+  else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();act('flip',null,e.target)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='c-texto')S.c.text=e.target.value;if(e.target.id==='g-q')gcards()});
+matchMedia('(min-width:1180px)').addEventListener('change',()=>tabs());
+
+/* Guia de animais */
+const sh='<ellipse cx="100" cy="130" rx="74" ry="6" fill="rgba(0,0,0,.13)"/>';
+const SP='M22 108 C60 140 80 62 118 80 S166 70 172 44';
+const snake=(b,ov,ex='')=>`<svg viewBox="0 0 200 140" aria-hidden="true">${sh}${ex}<path d="${SP}" fill="none" stroke="${b}" stroke-width="17" stroke-linecap="round"/>${ov.map(([c,d,o])=>`<path d="${SP}" fill="none" stroke="${c}" stroke-width="17" stroke-dasharray="${d}" stroke-dashoffset="${o}"/>`).join('')}<ellipse cx="178" cy="36" rx="14" ry="9" transform="rotate(-40 178 36)" fill="${b}"/><circle cx="183" cy="30" r="2.2" fill="#111"/><path d="M189 25l7-6m-7 6l8-1" stroke="#c0392b" stroke-width="1.6" fill="none"/></svg>`;
+function scorp(){let l='';for(let i=0;i<4;i++){const x=96+i*10;l+=`M${x} 86l-7-15l-5-5M${x} 104l-7 15l-5 5`}
+ return `<svg viewBox="0 0 200 140" aria-hidden="true">${sh}<path d="${l}M150 88Q160 72 172 68M150 102Q160 118 172 122" stroke="#8a5f12" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M80 95C52 95 40 66 58 48C72 34 94 40 92 56" fill="none" stroke="#8a5f12" stroke-width="14" stroke-linecap="round"/><path d="M80 95C52 95 40 66 58 48C72 34 94 40 92 56" fill="none" stroke="#e8b84a" stroke-width="9" stroke-dasharray="11 2"/>
+ <path d="M92 56q5 11-7 13" stroke="#4a3006" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <g fill="#e8b84a" stroke="#8a5f12" stroke-width="2"><ellipse cx="112" cy="95" rx="34" ry="15"/><ellipse cx="149" cy="95" rx="12" ry="11"/>
+ <path d="M168 62q16-4 20 8q-9-3-13 4q-7 0-7-12z"/><path d="M168 128q16 4 20-8q-9 3-13-4q-7 0-7 12z"/></g>
+ <path d="M90 85v20M104 82v26M118 82v26" stroke="#c89632" stroke-width="2"/><circle cx="154" cy="92" r="1.8" fill="#111"/><circle cx="154" cy="98" r="1.8" fill="#111"/></svg>`}
+function spider(b,d,raise,violin){
+ const ky=[34,50,76,98],fy=[raise?4:14,raise?16:40,94,126],kx=[28,36,36,30],fx=[raise?22:44,raise?40:62,62,48];let l='';
+ for(const s of[-1,1])for(let i=0;i<4;i++)l+=`M${100+s*8} ${56+i*5}L${100+s*kx[i]} ${ky[i]}L${100+s*fx[i]} ${fy[i]}`;
+ return `<svg viewBox="0 0 200 140" aria-hidden="true">${sh}<path d="${l}" stroke="${d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${l}" stroke="${b}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="14 3"/>
+ <ellipse cx="100" cy="100" rx="22" ry="28" fill="${b}" stroke="${d}" stroke-width="2"/><ellipse cx="100" cy="62" rx="17" ry="15" fill="${b}" stroke="${d}" stroke-width="2"/>
+ ${violin?`<path d="M100 52c-5 0-6 5-3 8c-3 3-2 9 3 10c5-1 6-7 3-10c3-3 2-8-3-8z" fill="${d}"/>`:`<path d="M100 82v34M92 92l8 6l8-6M92 104l8 6l8-6" stroke="${d}" stroke-width="2" fill="none"/>`}
+ <circle cx="95" cy="52" r="2" fill="#111"/><circle cx="105" cy="52" r="2" fill="#111"/></svg>`}
+const bee=()=>`<svg viewBox="0 0 200 140" aria-hidden="true">${sh}<defs><clipPath id="bcl"><ellipse cx="96" cy="84" rx="44" ry="28"/></clipPath></defs>
+ <ellipse cx="86" cy="44" rx="28" ry="15" transform="rotate(-25 86 44)" fill="rgba(190,225,255,.75)" stroke="#7a99b0" stroke-width="1.5"/><ellipse cx="114" cy="42" rx="24" ry="13" transform="rotate(20 114 42)" fill="rgba(190,225,255,.75)" stroke="#7a99b0" stroke-width="1.5"/>
+ <ellipse cx="96" cy="84" rx="44" ry="28" fill="#f2b705"/><g clip-path="url(#bcl)" fill="#2b1d0e"><rect x="72" y="50" width="11" height="70"/><rect x="94" y="50" width="11" height="70"/><rect x="116" y="50" width="9" height="70"/></g>
+ <ellipse cx="96" cy="84" rx="44" ry="28" fill="none" stroke="#2b1d0e" stroke-width="2"/><path d="M53 84l-16 3l16 4z" fill="#2b1d0e"/>
+ <circle cx="146" cy="82" r="16" fill="#2b1d0e"/><circle cx="152" cy="78" r="4" fill="#fff" opacity=".8"/><path d="M150 67q4-14 14-16M156 70q8-10 18-8" stroke="#2b1d0e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+function cater(){let b='',s='';for(let i=0;i<7;i++){const x=34+i*20,y=90+Math.round(6*Math.sin(i*1.1));b+=`<circle cx="${x}" cy="${y}" r="15" fill="${i%2?'#7d8a3c':'#6c7a32'}" stroke="#4a5520" stroke-width="2"/>`;
+ for(const dx of[-8,0,8])s+=`M${x+dx/2} ${y-12}l${dx} -16m${-dx/2} 8l-5 -4m5 4l5 -4`}
+ return `<svg viewBox="0 0 200 140" aria-hidden="true">${sh}<path d="${s}" stroke="#3d4a18" stroke-width="1.8" stroke-linecap="round" fill="none"/>${b}<circle cx="176" cy="96" r="12" fill="#5a3d1c"/><circle cx="180" cy="93" r="2" fill="#111"/></svg>`}
+
+const ANIM=[
+ {n:'Escorpião-amarelo',f:'escorpiao',c1:'#f59e0b',c2:'#b45309',pv:'Sacuda sapatos e roupas antes de usar, vede ralos e frestas e não acumule entulho no quintal.',s:'Tityus serrulatus',ty:'Aracnídeo',t:'#fbefd0',d:scorp(),tag:'O acidente mais comum no Brasil',p:3,fq:5,
+  reg:'Todo o país, inclusive nas cidades.',vive:'Entulho, frestas, ralos e esgotos. Fica escondido de dia e sai à noite.',sin:'Dor forte e imediata e formigamento no local. Em crianças, vômitos, suor e agitação são sinais de alerta.',soro:'Antiescorpiônico ou antiaracnídico, nos casos indicados.',at:'Crianças pequenas e idosos têm mais risco de casos graves. Procure atendimento sempre.'},
+ {n:'Jararaca',f:'jararaca',c1:'#22c55e',c2:'#065f46',pv:'Use botas e luvas na roça e na mata. Olhe onde pisa e onde coloca as mãos.',s:'Bothrops',ty:'Serpente',t:'#eef0e1',d:snake('#8b7a55',[['#4b3b22','7 9',0]]),tag:'A maioria das picadas de serpente',p:3,fq:4,
+  reg:'Todo o país.',vive:'Matas, plantações, áreas úmidas e beira de rios.',sin:'Dor e inchaço que aumentam, manchas roxas e sangramento no local ou na gengiva.',soro:'Antibotrópico.',at:'Amarrar ou cortar o local piora a lesão.'},
+ {n:'Cascavel',f:'cascavel',c1:'#eab308',c2:'#92400e',pv:'Use botas de cano alto em campos e pastos e cuidado ao mexer em pedras e lenha.',s:'Crotalus',ty:'Serpente',t:'#f5ecd8',d:snake('#b89a62',[['#6b5230','6 9',0],['#efe2bd','2 13',-6]],'<g fill="#e0cfa4" stroke="#8a7348" stroke-width="1.5"><ellipse cx="17" cy="104" rx="6" ry="5"/><ellipse cx="11" cy="99" rx="5" ry="4.5"/><ellipse cx="6" cy="94" rx="4" ry="4"/></g>'),tag:'Tem um chocalho na ponta da cauda',p:4,fq:3,
+  reg:'Grande parte do país, em áreas abertas.',vive:'Campos, cerrado e terrenos secos e pedregosos.',sin:'Pouca dor no local, mas visão turva ou dupla, pálpebras caídas, dor muscular e urina escura.',soro:'Anticrotálico.',at:'A pouca dor engana. Vá ao hospital mesmo que o local pareça bem.'},
+ {n:'Coral-verdadeira',f:'coral',c1:'#fb7185',c2:'#be123c',pv:'Nunca pegue uma cobra, mesmo que pareça inofensiva. Use luvas ao mexer na terra e nas folhas.',s:'Micrurus',ty:'Serpente',t:'#fde6e1',d:snake('#d63a2a',[['#151515','7 13',0],['#f6f1e4','3 17',-8]]),tag:'Anéis coloridos e veneno muito forte',p:4,fq:1,
+  reg:'Todo o país.',vive:'Enterrada no solo, sob folhas, pedras e troncos.',sin:'Pálpebras caídas, visão dupla, dificuldade para engolir e para respirar.',soro:'Antielapídico.',at:'É difícil diferenciar da falsa-coral. Trate toda coral como perigosa.'},
+ {n:'Armadeira',f:'armadeira',c1:'#64748b',c2:'#1e293b',pv:'Sacuda calçados e roupas e tenha cuidado com cachos de banana e entulho.',s:'Phoneutria',ty:'Aracnídeo',t:'#eee8e2',d:spider('#7a6450','#3e3226',1,0),tag:'Ergue as patas da frente para atacar',p:3,fq:3,
+  reg:'Todo o país, mais no Sul e no Sudeste.',vive:'Bananeiras, entulho, sapatos e roupas guardadas.',sin:'Dor intensa e imediata que pode se espalhar, suor e tremores.',soro:'Antiaracnídico, nos casos graves.',at:'Sacuda sapatos e roupas antes de vestir.'},
+ {n:'Aranha-marrom',f:'aranha-marrom',c1:'#a855f7',c2:'#5b21b6',pv:'Afaste móveis da parede e sacuda toalhas e roupas de cama antes de usar.',s:'Loxosceles',ty:'Aracnídeo',t:'#f6ece0',d:spider('#b38a5c','#5c3f22',0,1),tag:'Pequena, silenciosa e escondida em casa',p:3,fq:3,
+  reg:'Todo o país, mais comum no Sul.',vive:'Atrás de móveis e quadros, em roupas, toalhas e cantos escuros.',sin:'A picada quase não dói. Horas depois a pele fica vermelha e roxa e pode virar uma ferida.',soro:'Antiloxoscélico ou antiaracnídico, nos casos indicados.',at:'Como os sinais demoram, muita gente procura ajuda tarde.'},
+ {n:'Abelhas e vespas',f:'abelha',c1:'#facc15',c2:'#ca8a04',pv:'Não mexa em colmeias. Se houver enxame perto de casa, chame os Bombeiros (193).',s:'Apis mellifera e outras',ty:'Inseto',t:'#fff3c9',d:bee(),tag:'O perigo cresce com o enxame',p:2,fq:4,
+  reg:'Todo o país.',vive:'Colmeias e ninhos em telhados, árvores, muros e postes.',sin:'Dor, inchaço e vermelhidão. Muitas picadas ou alergia podem causar falta de ar e desmaio.',soro:'O tratamento é feito no serviço de saúde, conforme os sintomas.',at:'Tire o ferrão raspando com a unha ou um cartão, sem apertar. Ataque de enxame ou alergia é emergência.'},
+ {n:'Taturana',f:'taturana',c1:'#f97316',c2:'#dc2626',pv:'Olhe os troncos antes de encostar e use luvas em pomares e jardins.',s:'Lonomia',ty:'Lagarta',t:'#ecf0da',d:cater(),tag:'O perigo está nos pelos',p:3,fq:2,
+  reg:'Principalmente Sul e Sudeste.',vive:'Em grupos, nos troncos de árvores frutíferas e nativas.',sin:'Dor e queimação no contato. Depois podem surgir manchas roxas, sangramento na gengiva ou urina com sangue.',soro:'Antilonômico.',at:'Lave com água fria e procure atendimento mesmo com sintomas leves.'}];
+const PL=['','Baixo','Moderado','Alto','Muito alto'],FL=['','Raro','Pouco comum','Comum','Frequente','Muito frequente'];
+const IMGS={escorpiao:'img/escorpiao.webp',jararaca:'img/jararaca.webp','aranha-marrom':'img/aranha-marrom.webp',taturana:'img/taturana.webp',cascavel:'img/cascavel.webp',coral:'img/coral.webp',armadeira:'img/armadeira.webp',abelha:'img/abelha.webp'};
+const pic=(a,i)=>IMGS[a.f]?`<img src="${IMGS[a.f]}" alt="${a.n}">`:a.d;
+$('cards').className='gcards';
+const IC={"warn": "M12 3l10 18H2z M12 10v5 M12 18v.5", "pin": "M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z M12 9.5v.01", "pulse": "M2 12h4l3-7 4 14 3-7h6", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4", "vial": "M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7 15h10"};const icon=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
+function gcards(){const q=($('g-q').value||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ $('cards').innerHTML=ANIM.map((a,i)=>[a,i]).filter(([a])=>(a.n+' '+a.s+' '+a.ty).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)).map(([a,i])=>`<button class="gcard" data-a="g-open" data-k="${i}" aria-label="${a.n}: abrir ficha" style="--c1:${a.c1};--c2:${a.c2}"><span class="gnum">#${String(i+1).padStart(3,'0')}</span><div class="gpic">${pic(a,i)}</div><span class="gname">${a.n}</span></button>`).join('')||'<p class="mut">Nenhum animal encontrado.</p>'}
+$('cards').className='gcards';gcards();
+let gi=0;const dlg=$('viewer');
+function gshow(i){gi=(i+ANIM.length)%ANIM.length;const a=ANIM[gi];
+ $('vbody').innerHTML=`<div class="vimg" style="--c1:${a.c1};--c2:${a.c2}"><span class="vback">Guia</span><span class="gnum">#${String(gi+1).padStart(3,'0')}</span>${pic(a,gi)}</div>
+ <div class="vtx"><h3 id="vt">${a.n}</h3><span class="sci">${a.s}</span>
+ <div class="lvl">Perigo <s>${[1,2,3,4].map(k=>`<i class="${k<=a.p?'on':''}"></i>`).join('')}</s>${PL[a.p]}<span class="ctype">${a.ty}</span></div>
+ <div class="row">${icon('warn')}<div><b>Qual é o perigo?</b><p>${a.tag}. ${a.at}</p></div></div>
+ <div class="row">${icon('pulse')}<div><b>Sinais da picada</b><p>${a.sin}</p></div></div>
+ <div class="row">${icon('pin')}<div><b>Onde aparece</b><p>${a.reg} ${a.vive}</p></div></div>
+ <div class="row">${icon('shield')}<div><b>Como prevenir?</b><p>${a.pv}</p></div></div>
+ <div class="row">${icon('vial')}<div><b>Soro no hospital</b><p>${a.soro}</p></div></div>
+ <div class="vcta"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#0a1430"/><path d="M12 8v8M8 12h8" stroke="#5eead4" stroke-width="3"/></svg><span>Em caso de picada, ligue <b>192</b> e procure atendimento imediato.</span></div>
+ <p class="vdisc">Guia educativo. Não substitui avaliação profissional.</p></div>`;
+ $('vpos').textContent=`${gi+1} de ${ANIM.length} · próximo: ${ANIM[(gi+1)%ANIM.length].n}`;}
+
+
+
+/* mapa de soro: hospitais reais da lista do Ministério da Saúde, pela API do próprio sistema */
+const ANI=[['esc','Escorpião','escorpiao'],['jar','Jararaca','jararaca'],['cas','Cascavel','cascavel'],['cor','Coral-verdadeira','coral'],['cob','Cobra, espécie não identificada','serpente'],['arm','Armadeira','armadeira'],['mar','Aranha-marrom','aranha-marrom'],['ara','Aranha, espécie não identificada','aranha'],['tat','Taturana (lagarta)','lagarta'],['abe','Abelha ou vespa','abelha']];
+const aniKey=t=>{t=(t||'').toLowerCase();for(const[r,k]of[[/escorpi/,'esc'],[/jararaca/,'jar'],[/cascavel/,'cas'],[/coral/,'cor'],[/cobra|serpente/,'cob'],[/armadeira/,'arm'],[/marrom/,'mar'],[/aranha/,'ara'],[/taturana|lagarta/,'tat'],[/abelha|vespa|marimbondo/,'abe']])if(r.test(t))return k;return null};
+const grupoDe=k=>(ANI.find(a=>a[0]===k)||[])[2];
+const FONTE_MAPA='<p class="mut" style="margin:8px 0 0;font-size:13px">Fonte: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/hospitais-de-referencia-para-atendimento" target="_blank" rel="noopener">Ministério da Saúde</a>, página atualizada em 24/07/2026, e CNES. Distância em linha reta.</p>';
+const FALHOU='<p>Não consegui consultar o mapa agora. Ligue <b>192</b> para saber onde ir.</p>';
+function consultHTML(d,ak,max,foco){
+ const nome=(ANI.find(a=>a[0]===ak)||['','animal'])[1];
+ if(!d.tem_soro)return `<p style="margin:0"><b>${esc(nome)}:</b> não há soro de uso comum para esse caso. Qualquer unidade de saúde faz o primeiro atendimento. Muitas picadas ou falta de ar são emergência: ligue 192.</p>`;
+ if(!d.origem)return d.duvida.length?`<p style="margin:0">Há mais de uma cidade com esse nome: ${d.duvida.map(x=>esc(x.nome)).join(', ')}. Informe também o estado para ver os hospitais.</p>`:'<p style="margin:0">Não reconheci a cidade. Informe cidade e estado (exemplo: Montes Claros/MG) para ver os hospitais mais próximos.</p>';
+ const L=d.unidades.slice(0,max||5).map((u,i)=>`<li><b>${esc(u.nome)}</b> · ${esc(u.municipio)}/${esc(u.uf)} · ${u.km<1?(d.origem.eu?'menos de 1 km':'na cidade'):'cerca de '+u.km+' km'}<br>${u.endereco?`<span class="mut">${esc(u.endereco)}</span><br>`:''}${TXMapa.telHTML(u.telefone)} · ${foco?`<button type="button" class="vmapa" data-foco="${i}">ver no mapa</button> · `:''}<a href="${esc(TXMapa.rota(u))}" target="_blank" rel="noopener">como chegar</a><br><span class="mut">Atendimento informado: ${u.atende.map(esc).join(', ')}${u.avisos.length?'. '+u.avisos.map(esc).join(' '):''}</span></li>`).join('');
+ return `<p>Hospitais da lista oficial para <b>${esc(nome.toLowerCase())}</b> mais próximos de <b>${esc(d.origem.nome)}</b>:</p><ol>${L}</ol><p style="margin:0"><b>Ligue antes ou confirme pelo 192:</b> a lista não diz se há soro em estoque agora. Quem define o soro e o destino é a equipe de saúde.</p>${FONTE_MAPA}`}
+/* consulta da tela "enviado": guarda a resposta para não repetir a cada atualização */
+const CONS={};
+function consultaDoRelato(animal,mun){
+ const ak=aniKey(animal);if(!ak)return '<p class="mut" style="margin:0">Sem o animal, o mapa não é consultado. Vá ao serviço de saúde mais próximo ou ligue 192.</p>';
+ const key=ak+'|'+(mun||'');
+ if(!CONS[key]){CONS[key]='<p class="mut" style="margin:0">Consultando a lista oficial…</p>';
+  TXMapa.consultar(grupoDe(ak),{local:mun||''},3).then(d=>{CONS[key]=consultHTML(d,ak,3)}).catch(()=>{CONS[key]=FALHOU}).finally(()=>{if(S.c.step==='enviado')R('c')})}
+ return CONS[key]}
+let MR=null;
+const opMapa=()=>({grupo:grupoDe($('m-ani').value),uf:$('m-uf').value,res:MR});
+let MP=null;const drawMap=()=>{if(MP)MP.atualizar(opMapa());else MP=TXMapa.montar($('mmap'),opMapa(),mUF)};
+const M0='<p class="mut" style="margin:0">Escolha o estado e a cidade para ver os hospitais mais próximos.</p>';
+$('m-ani').innerHTML=ANI.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');
+$('m-uf').innerHTML=TXMapa.opcoesUF('');
+$('mres').innerHTML=M0;
+TXMapa.encherMun($('m-mun'),'');
+function mUF(uf){$('m-uf').value=uf;MR=null;$('mres').innerHTML=M0;TXMapa.encherMun($('m-mun'),uf);drawMap()}
+$('m-uf').addEventListener('change',e=>mUF(e.target.value));
+$('m-ani').addEventListener('change',()=>{if(MR&&MR.origem&&MR.origem.eu)mPerto(MR.origem.lat,MR.origem.lng);else if(MR)mAsk();else drawMap()});
+$('m-mun').addEventListener('change',()=>{if($('m-mun').value)mAsk()});
+$('mres').addEventListener('click',e=>{const b=e.target.closest('[data-foco]');if(b&&MP.focar(+b.dataset.foco))$('mmap').scrollIntoView({block:'nearest',behavior:'smooth'})});
+async function mPerto(la,lo){const ak=$('m-ani').value,v=++mVez;$('mres').innerHTML='<p class="mut" style="margin:0">Procurando os mais próximos…</p>';
+ try{const d=await TXMapa.perto(grupoDe(ak),la,lo);if(v!==mVez)return;MR=d;$('mres').innerHTML=consultHTML(d,ak,5,1)}catch(e){if(v!==mVez)return;MR=null;$('mres').innerHTML=FALHOU}
+ drawMap()}
+$('m-gps').addEventListener('click',()=>{const nao='<p style="margin:0">Não consegui a sua localização. Escolha o estado e a cidade.</p>';if(!navigator.geolocation){$('mres').innerHTML=nao;return}
+ $('mres').innerHTML='<p class="mut" style="margin:0">Aguardando a permissão de localização. Ela é usada só neste aparelho e não vai para a central.</p>';
+ navigator.geolocation.getCurrentPosition(p=>{$('m-uf').value='';TXMapa.encherMun($('m-mun'),'');mPerto(p.coords.latitude,p.coords.longitude)},()=>{$('mres').innerHTML=nao},{timeout:12000,maximumAge:60000})});
+{const at=[['SAEsc','Escorpião'],['SAAr','Aranhas (aracnídico)'],['SALox','Aranha-marrom (loxoscélico)'],['SAB','Jararaca (botrópico)'],['SAC','Cascavel (crotálico)'],['SAEl','Coral-verdadeira (elapídico)'],['SABL','Surucucu (botrópico-laquético)'],['SALon','Taturana (lonômico)']];
+$('mest').innerHTML=at.map(([s,n])=>{const b=1<<TX_BR.soros.indexOf(s);return `<tr><td>${n}</td><td>${TX_BR.pts.filter(p=>p[2]&b).length.toLocaleString('pt-BR')}</td></tr>`}).join('');
+$('mtot').textContent=TX_BR.pts.length.toLocaleString('pt-BR')}
+let mVez=0;
+drawMap();
+async function mAsk(){const ak=$('m-ani').value,ib=$('m-mun').value;
+ if(!ib){$('mres').innerHTML='<p style="margin:0"><b>Falta o lugar.</b> Escolha o estado e a cidade.</p>';return}
+ const v=++mVez;$('mres').innerHTML='<p class="mut" style="margin:0">Consultando a lista oficial…</p>';
+ try{const d=await TXMapa.consultar(grupoDe(ak),{ibge:ib});if(v!==mVez)return;MR=d;$('mres').innerHTML=consultHTML(d,ak,5,1)}catch(e){if(v!==mVez)return;MR=null;$('mres').innerHTML=FALHOU}
+ drawMap()}
+/* abas */
+function route(){const h=location.hash,v=h==='#guia'?'guia':(h==='#simulacao'||h==='#prototipo')?'sim':'inicio';$('v-inicio').hidden=v!=='inicio';$('v-guia').hidden=v!=='guia';$('v-sim').hidden=v!=='sim';tabs();
+ document.querySelectorAll('.abas a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(v!=='inicio')scrollTo(0,0);else if(location.hash&&location.hash!=='#inicio'){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}else scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+/* animação da capa */
+{
+const sc=$('dscr'),cen=$('dcen'),cb=$('dcb'),chip=$('dchip');
+const FL=[['Idade relatada','5 anos'],['Animal','Escorpião?','incerto'],['Local','Pé'],['Tempo','~15 min','incerto'],['Referência','Não informado'],['Município','Montes Claros/MG']];
+const steps=[
+ ()=>{cen.classList.remove('on');chip.classList.remove('on');sc.innerHTML='<h5>Conte o que aconteceu</h5><span class="mut" style="font-size:12px">Áudio sintético de exemplo</span><div class="dwave">'+Array.from({length:20},(_,i)=>`<i style="animation-delay:${(i*73%600)}ms"></i>`).join('')+'</div><div class="dq">“Meu filho tem cinco anos, <mark>acho que foi um escorpião</mark> que picou ele no pé…”</div>'},
+ ()=>{chip.textContent='IA organizou 6 campos · 2 incertos';chip.classList.add('on');sc.innerHTML='<h5>Confira o resumo</h5>'+FL.map(([l,v,inc],i)=>`<div class="dfl" style="animation-delay:${i*160}ms"><span><small>${l}</small><b style="${v==='Não informado'?'color:var(--mut)':''}">${v}</b></span>${inc?'<span class="pill inc">incerto</span>':''}</div>`).join('')+'<div class="dbtn">Confirmar e enviar</div>'},
+ ()=>{chip.classList.remove('on');sc.innerHTML='<h5>Protocolo TX-001</h5><span class="mut" style="font-size:12px">Nenhum serviço real foi acionado.</span><div class="dq" style="margin-top:12px"><b>O que fazer agora</b><br>Lave com água e sabão. Não faça garrote. Em emergência real, ligue 192.</div>';cen.classList.add('on');cb.innerHTML='<div class="dcard"><b>TX-001</b> · Site<br>Escorpião? · 5 anos · pé<br><span class="pill" style="background:var(--reds);color:var(--red)">Aguardando central</span></div>'},
+ ()=>{cb.innerHTML='<div class="dcard"><b>TX-001</b> · Site<br>Escorpião? · 5 anos · pé<br><span class="pill cor">Recebida</span></div>';sc.insertAdjacentHTML('beforeend','<div class="dok"><b>Simulação</b> · A central recebeu o relato TX-001. Nenhum serviço real foi acionado.</div>')}
+];
+const dur=[2600,3000,2200,3200];let i=0;
+const run=()=>{steps[i]();setTimeout(()=>{i=(i+1)%steps.length;run()},dur[i])};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){steps[1]();steps[2]();steps[3]()}else run();
+}
+
+/* QR ilustrativo */
+{let q='';const s=21,box=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+ for(let y=0;y<s;y++)for(let x=0;x<s;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&((x*7+y*13+x*y)%5<2))q+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`}
+ if($('qr'))$('qr').innerHTML=q+box(0,0)+box(14,0)+box(0,14)}
+
+function start(d){
+  if(d&&d.v===3&&d.c&&d.occ){S=d;
+    if(S.c.step==='proc')S.c.step=S.c.ia&&S.c.fields?'conferir':'contar';
+    if(S.c.step==='gravando')S.c.step='conferir';
+    if(S.t.stage==='proc'){tDoSum()}
+    if(S.t.stage==='proc2'){tDoConf()}
+  }
+  R('cpt');
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
